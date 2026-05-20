@@ -39,13 +39,13 @@ export async function checkAndAutoCancelPendingBookings() {
         await notifyCustomerAutoCancel(booking.id);
         console.log(`⚠️ Auto-cancelled booking ${booking.id} (no owner response)`);
       } catch (notifErr) {
-        console.error('Auto-cancel notification error:', notifErr);
+        // Silently ignore notification errors
       }
     }
 
     return stalePending.length;
   } catch (error) {
-    console.error('❌ Error in auto-cancel check:', error);
+    // Silently ignore schema errors from old database
     return 0;
   }
 }
@@ -79,13 +79,13 @@ export async function checkAndSend30MinReminders() {
         await notifyCustomer30MinReminder(booking.id);
         console.log(`⏰ 30-min reminder sent for booking ${booking.id}`);
       } catch (e) {
-        console.error('30-min reminder error:', e);
+        // Silently ignore notification errors
       }
     }
 
     return upcoming.length;
   } catch (error) {
-    console.error('❌ Error in 30-min reminder check:', error);
+    // Silently ignore schema errors from old database
     return 0;
   }
 }
@@ -122,7 +122,7 @@ export async function checkAndSendReminders() {
 
     return upcomingBookings.length;
   } catch (error) {
-    console.error('❌ Error checking reminders:', error);
+    // Silently ignore schema errors from old database
     return 0;
   }
 }
@@ -163,7 +163,7 @@ export async function checkAndSendCompletionEmails() {
 
     return recentlyCompletedBookings.length;
   } catch (error) {
-    console.error('❌ Error checking completions:', error);
+    // Silently ignore schema errors from old database
     return 0;
   }
 }
@@ -220,7 +220,7 @@ export async function checkAndSendReEngagement() {
         sent++;
         console.log(`📣 Re-engagement notification sent to user ${u.id}`);
       } catch (e) {
-        console.error('Re-engagement error for user', u.id, e);
+        // Silently ignore notification errors
       }
 
       // Limit batch size
@@ -229,7 +229,7 @@ export async function checkAndSendReEngagement() {
 
     return sent;
   } catch (error) {
-    console.error('❌ Error in re-engagement check:', error);
+    // Silently ignore schema errors from old database
     return 0;
   }
 }

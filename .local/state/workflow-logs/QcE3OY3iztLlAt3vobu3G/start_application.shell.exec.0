@@ -1,0 +1,156 @@
+
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+[1G[0KSendGrid API key not configured. Email service will not work.
+Gmail transporter initialized successfully
+Twilio client initialized successfully
+🔧 Cashfree Environment: PRODUCTION
+🔧 Cashfree Base URL: https://api.cashfree.com/pg
+✅ Cashfree payment gateway initialized successfully
+6:07:17 PM [express] serving on port 5000
+📅 Starting booking notification scheduler...
+Email service is ready
+Browserslist: browsers data (caniuse-lite) is 18 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+❌ Error in auto-cancel check: TypeError: Invalid URL
+[90m    at new URL (node:internal/url:806:29)[39m
+    at Object.parse [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:841:225[90m)[39m
+    at parse [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:848:1[90m)[39m
+    at new ConnectionParameters [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:869:23[90m)[39m
+    at new Client [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1226:35[90m)[39m
+    at new NeonClient [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1570:121[90m)[39m
+    at Cn.newClient [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1378:74[90m)[39m
+    at Cn.connect [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1378:23[90m)[39m
+    at Cn.query [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1407:63[90m)[39m
+    at Cn.query [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1623:14[90m)[39m
+    at NeonPreparedQuery.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/neon-serverless/session.ts:102:31[90m)[39m
+    at <anonymous> [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/pg-core/query-builders/select.ts:1009:27[90m)[39m
+    at Object.startActiveSpan [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/tracing.ts:27:11[90m)[39m
+    at PgSelectBase.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/pg-core/query-builders/select.ts:1008:17[90m)[39m
+    at PgSelectBase.then [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/query-promise.ts:31:15[90m)[39m {
+  code: [32m'ERR_INVALID_URL'[39m,
+  input: [32m"psql%20'postgresql://neondb_owner:npg_BGrCetqS2M4l@ep-holy-recipe-a12iehy8-pooler.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require'"[39m
+}
+❌ Error checking reminders: TypeError: Invalid URL
+[90m    at new URL (node:internal/url:806:29)[39m
+    at Object.parse [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:841:225[90m)[39m
+    at parse [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:848:1[90m)[39m
+    at new ConnectionParameters [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:869:23[90m)[39m
+    at new Client [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1226:35[90m)[39m
+    at new NeonClient [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1570:121[90m)[39m
+    at Cn.newClient [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1378:74[90m)[39m
+    at Cn.connect [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1378:23[90m)[39m
+    at Cn.query [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1407:63[90m)[39m
+    at Cn.query [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1623:14[90m)[39m
+    at NeonPreparedQuery.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/neon-serverless/session.ts:102:31[90m)[39m
+    at <anonymous> [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/pg-core/query-builders/select.ts:1009:27[90m)[39m
+    at Object.startActiveSpan [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/tracing.ts:27:11[90m)[39m
+    at PgSelectBase.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/pg-core/query-builders/select.ts:1008:17[90m)[39m
+    at PgSelectBase.then [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/query-promise.ts:31:15[90m)[39m {
+  code: [32m'ERR_INVALID_URL'[39m,
+  input: [32m"psql%20'postgresql://neondb_owner:npg_BGrCetqS2M4l@ep-holy-recipe-a12iehy8-pooler.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require'"[39m
+}
+❌ Error checking completions: TypeError: Invalid URL
+[90m    at new URL (node:internal/url:806:29)[39m
+    at Object.parse [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:841:225[90m)[39m
+    at parse [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:848:1[90m)[39m
+    at new ConnectionParameters [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:869:23[90m)[39m
+    at new Client [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1226:35[90m)[39m
+    at new NeonClient [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1570:121[90m)[39m
+    at Cn.newClient [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1378:74[90m)[39m
+    at Cn.connect [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1378:23[90m)[39m
+    at Cn.query [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1407:63[90m)[39m
+    at Cn.query [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1623:14[90m)[39m
+    at NeonPreparedQuery.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/neon-serverless/session.ts:102:31[90m)[39m
+    at <anonymous> [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/pg-core/query-builders/select.ts:1009:27[90m)[39m
+    at Object.startActiveSpan [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/tracing.ts:27:11[90m)[39m
+    at PgSelectBase.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/pg-core/query-builders/select.ts:1008:17[90m)[39m
+    at PgSelectBase.then [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/query-promise.ts:31:15[90m)[39m {
+  code: [32m'ERR_INVALID_URL'[39m,
+  input: [32m"psql%20'postgresql://neondb_owner:npg_BGrCetqS2M4l@ep-holy-recipe-a12iehy8-pooler.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require'"[39m
+}
+6:07:25 PM [express] GET /api/debug/db 500 in 2ms :: {"error":"Invalid URL"}
+6:07:29 PM [express] GET /api/auth/user 401 in 1ms
+Error fetching nearby salons: TypeError: Invalid URL
+[90m    at new URL (node:internal/url:806:29)[39m
+    at Object.parse [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:841:225[90m)[39m
+    at parse [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:848:1[90m)[39m
+    at new ConnectionParameters [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:869:23[90m)[39m
+    at new Client [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1226:35[90m)[39m
+    at new NeonClient [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1570:121[90m)[39m
+    at Cn.newClient [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1378:74[90m)[39m
+    at Cn.connect [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1378:23[90m)[39m
+    at Cn.query [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1407:63[90m)[39m
+    at Cn.query [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1623:14[90m)[39m
+    at NeonPreparedQuery.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/neon-serverless/session.ts:102:31[90m)[39m
+    at <anonymous> [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/pg-core/query-builders/select.ts:1009:27[90m)[39m
+    at Object.startActiveSpan [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/tracing.ts:27:11[90m)[39m
+    at PgSelectBase.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/pg-core/query-builders/select.ts:1008:17[90m)[39m
+    at PgSelectBase.then [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/query-promise.ts:31:15[90m)[39m
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m {
+  code: [32m'ERR_INVALID_URL'[39m,
+  input: [32m"psql%20'postgresql://neondb_owner:npg_BGrCetqS2M4l@ep-holy-recipe-a12iehy8-pooler.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require'"[39m
+}
+6:07:29 PM [express] GET /api/salons/nearby 500 in 3ms :: {"message":"Failed to fetch nearby salons"}
+Error fetching featured salons: TypeError: Invalid URL
+[90m    at new URL (node:internal/url:806:29)[39m
+    at Object.parse [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:841:225[90m)[39m
+    at parse [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:848:1[90m)[39m
+    at new ConnectionParameters [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:869:23[90m)[39m
+    at new Client [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1226:35[90m)[39m
+    at new NeonClient [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1570:121[90m)[39m
+    at Cn.newClient [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1378:74[90m)[39m
+    at Cn.connect [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1378:23[90m)[39m
+    at Cn.query [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1407:63[90m)[39m
+    at Cn.query [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1623:14[90m)[39m
+    at NeonPreparedQuery.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/neon-serverless/session.ts:102:31[90m)[39m
+    at <anonymous> [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/pg-core/query-builders/select.ts:1009:27[90m)[39m
+    at Object.startActiveSpan [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/tracing.ts:27:11[90m)[39m
+    at PgSelectBase.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/pg-core/query-builders/select.ts:1008:17[90m)[39m
+    at PgSelectBase.then [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/query-promise.ts:31:15[90m)[39m
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m {
+  code: [32m'ERR_INVALID_URL'[39m,
+  input: [32m"psql%20'postgresql://neondb_owner:npg_BGrCetqS2M4l@ep-holy-recipe-a12iehy8-pooler.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require'"[39m
+}
+6:07:29 PM [express] GET /api/salons/featured 500 in 2ms :: {"message":"Failed to fetch featured sal…
+6:07:29 PM [express] GET /api/auth/session-check 304 in 1ms :: {"isImpersonating":false,"originalAdm…
+❌ Error in auto-cancel check: TypeError: Invalid URL
+[90m    at new URL (node:internal/url:806:29)[39m
+    at Object.parse [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:841:225[90m)[39m
+    at parse [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:848:1[90m)[39m
+    at new ConnectionParameters [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:869:23[90m)[39m
+    at new Client [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1226:35[90m)[39m
+    at new NeonClient [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1570:121[90m)[39m
+    at Cn.newClient [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1378:74[90m)[39m
+    at Cn.connect [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1378:23[90m)[39m
+    at Cn.query [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1407:63[90m)[39m
+    at Cn.query [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1623:14[90m)[39m
+    at NeonPreparedQuery.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/neon-serverless/session.ts:102:31[90m)[39m
+    at <anonymous> [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/pg-core/query-builders/select.ts:1009:27[90m)[39m
+    at Object.startActiveSpan [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/tracing.ts:27:11[90m)[39m
+    at PgSelectBase.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/pg-core/query-builders/select.ts:1008:17[90m)[39m
+    at PgSelectBase.then [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/query-promise.ts:31:15[90m)[39m {
+  code: [32m'ERR_INVALID_URL'[39m,
+  input: [32m"psql%20'postgresql://neondb_owner:npg_BGrCetqS2M4l@ep-holy-recipe-a12iehy8-pooler.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require'"[39m
+}
+❌ Error in auto-cancel check: TypeError: Invalid URL
+[90m    at new URL (node:internal/url:806:29)[39m
+    at Object.parse [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:841:225[90m)[39m
+    at parse [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:848:1[90m)[39m
+    at new ConnectionParameters [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:869:23[90m)[39m
+    at new Client [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1226:35[90m)[39m
+    at new NeonClient [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1570:121[90m)[39m
+    at Cn.newClient [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1378:74[90m)[39m
+    at Cn.connect [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1378:23[90m)[39m
+    at Cn.query [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1407:63[90m)[39m
+    at Cn.query [90m(file:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1623:14[90m)[39m
+    at NeonPreparedQuery.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/neon-serverless/session.ts:102:31[90m)[39m
+    at <anonymous> [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/pg-core/query-builders/select.ts:1009:27[90m)[39m
+    at Object.startActiveSpan [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/tracing.ts:27:11[90m)[39m
+    at PgSelectBase.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/pg-core/query-builders/select.ts:1008:17[90m)[39m
+    at PgSelectBase.then [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/query-promise.ts:31:15[90m)[39m {
+  code: [32m'ERR_INVALID_URL'[39m,
+  input: [32m"psql%20'postgresql://neondb_owner:npg_BGrCetqS2M4l@ep-holy-recipe-a12iehy8-pooler.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require'"[39m
+}

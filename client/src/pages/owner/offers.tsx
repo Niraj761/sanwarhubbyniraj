@@ -75,6 +75,11 @@ export default function OffersPage() {
 
   const { data: offers = [], isLoading } = useQuery<Offer[]>({
     queryKey: ["/api/owner/salon/offers"],
+    queryFn: async () => {
+      const response = await apiRequest("GET", "/api/owner/salon/offers");
+      if (!response.ok) throw new Error("Failed to fetch offers");
+      return response.json();
+    },
   });
 
   // Fetch salon services for service selection
@@ -96,8 +101,8 @@ export default function OffersPage() {
         discountValue: parseFloat(data.discountValue),
         minOrderAmount: data.minOrderAmount ? parseFloat(data.minOrderAmount) : 0,
         maxDiscountAmount: data.maxDiscountAmount ? parseFloat(data.maxDiscountAmount) : null,
-        validFrom: new Date(data.validFrom),
-        validUntil: new Date(data.validUntil),
+        validFrom: new Date(data.validFrom).toISOString(),
+        validUntil: new Date(data.validUntil).toISOString(),
         maxUsagePerCustomer: parseInt(data.maxUsagePerCustomer),
         maxTotalUsage: data.maxTotalUsage ? parseInt(data.maxTotalUsage) : null,
         priority: parseInt(data.priority || "0"),
@@ -133,8 +138,8 @@ export default function OffersPage() {
         discountValue: parseFloat(payload.discountValue),
         minOrderAmount: payload.minOrderAmount ? parseFloat(payload.minOrderAmount) : 0,
         maxDiscountAmount: payload.maxDiscountAmount ? parseFloat(payload.maxDiscountAmount) : null,
-        validFrom: new Date(payload.validFrom),
-        validUntil: new Date(payload.validUntil),
+        validFrom: new Date(payload.validFrom).toISOString(),
+        validUntil: new Date(payload.validUntil).toISOString(),
         maxUsagePerCustomer: parseInt(payload.maxUsagePerCustomer),
         maxTotalUsage: payload.maxTotalUsage ? parseInt(payload.maxTotalUsage) : null,
         priority: parseInt(payload.priority || "0"),

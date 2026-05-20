@@ -18,7 +18,7 @@ import {
 import { db } from "./db";
 import { platformStats } from "@shared/schema";
 import { ObjectPermission } from "./objectAcl";
-import { insertSalonSchema, insertServiceSchema, insertWorkingHoursSchema, insertTimeSlotSchema, insertBookingSchema, insertWalkInBookingSchema, insertReviewSchema, insertPasswordResetOtpSchema, insertEmailVerificationOtpSchema, insertFeedbackSchema, insertHelpTicketSchema, insertHelpTicketMessageSchema, insertSalonFacilitySchema, insertSalonProductSchema, insertEmergencyWaitlistSchema, insertSalonEmergencyConfigSchema, insertEmergencySlotSchema, insertSalonOfferSchema, insertSalonOfferUsageSchema, insertProfileVisitSchema, insertSalonOwnerOtpSchema, insertPaymentOrderSchema, insertUpcomingFeatureVideoSchema, salons, users, bookings, services, serviceCategories, staff, reviews, workingHours, timeSlots, salonOwnerAccounts, revenueShares, notificationSettings, notificationHistory, pushSubscriptions, referrals, referralMilestones, freeBookingCredits, feedback, helpTickets, helpTicketMessages, salonFacilities, salonProducts, brandOffers, offerUsages, brandMessages, emailVerificationOtps, staffServices, staffWorkingHours, salonOffers, salonOfferUsage, profileVisits, salonMedia, salonOwnerOtps, paymentOrders, faqs, sanwarDiscountCards, upcomingFeatureVideos, salonChats, salonFollowers } from "@shared/schema";
+import { insertSalonSchema, insertServiceSchema, insertWorkingHoursSchema, insertTimeSlotSchema, insertBookingSchema, insertWalkInBookingSchema, insertReviewSchema, insertPasswordResetOtpSchema, insertEmailVerificationOtpSchema, insertFeedbackSchema, insertHelpTicketSchema, insertHelpTicketMessageSchema, insertSalonFacilitySchema, insertSalonProductSchema, insertEmergencyWaitlistSchema, insertSalonEmergencyConfigSchema, insertEmergencySlotSchema, insertSalonOfferSchema, insertSalonOfferUsageSchema, insertProfileVisitSchema, insertSalonOwnerOtpSchema, insertPaymentOrderSchema, insertUpcomingFeatureVideoSchema, salons, users, bookings, services, serviceCategories, predefinedServiceCategories, predefinedServices, staff, reviews, workingHours, timeSlots, salonOwnerAccounts, revenueShares, notificationSettings, notificationHistory, pushSubscriptions, referrals, referralMilestones, freeBookingCredits, feedback, helpTickets, helpTicketMessages, salonFacilities, salonProducts, brandOffers, offerUsages, brandMessages, emailVerificationOtps, staffServices, staffWorkingHours, salonOffers, salonOfferUsage, profileVisits, salonMedia, salonOwnerOtps, paymentOrders, faqs, sanwarDiscountCards, upcomingFeatureVideos, salonChats, salonFollowers } from "@shared/schema";
 import { sendBookingConfirmationNotification, sendSalonOwnerBookingNotification, notifyFollowersNewOffer } from "./notifications";
 import { sendWelcomeEmail, testEmailConnection, sendDiscountCardEmail } from "./welcomeEmail";
 import { sendEmailVerificationOtp } from "./emailService";
@@ -471,7 +471,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Fetch only approved salons with their primary media
       const allSalons = await db.select({
         salon: salons,
-        primaryMedia: salonMedia
+        primaryMediaId: salonMedia.id,
+        primaryMediaFileUrl: salonMedia.fileUrl,
+        primaryMediaFileType: salonMedia.fileType,
+        primaryMediaIsPrimary: salonMedia.isPrimary,
+        primaryMediaIsActive: salonMedia.isActive,
       })
         .from(salons)
         .leftJoin(salonMedia, and(
@@ -516,7 +520,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           
           return {
             ...row.salon,
-            primaryImageUrl: row.primaryMedia?.fileUrl || null,
+            primaryImageUrl: row.primaryMediaFileUrl || null,
             distance,
             hasActiveOffers: salonIdsWithOffers.has(row.salon.id),
           };
@@ -539,7 +543,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Fetch only approved salons for public browsing with their primary media
       const allFeaturedSalons = await db.select({
         salon: salons,
-        primaryMedia: salonMedia
+        primaryMediaId: salonMedia.id,
+        primaryMediaFileUrl: salonMedia.fileUrl,
+        primaryMediaFileType: salonMedia.fileType,
+        primaryMediaIsPrimary: salonMedia.isPrimary,
+        primaryMediaIsActive: salonMedia.isActive,
       })
         .from(salons)
         .leftJoin(salonMedia, and(
@@ -568,7 +576,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Transform salons with their primary media
       const salonsWithMedia = allFeaturedSalons.map(row => ({
         ...row.salon,
-        primaryImageUrl: row.primaryMedia?.fileUrl || null,
+        primaryImageUrl: row.primaryMediaFileUrl || null,
         hasActiveOffers: featuredSalonIdsWithOffers.has(row.salon.id),
       }));
       
@@ -3680,6 +3688,151 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error deleting service category:", error);
       res.status(500).json({ message: "Failed to delete service category" });
+    }
+  });
+
+  // Get all predefined service categories
+  app.get('/api/predefined-categories', async (req, res) => {
+    try {
+      const categories = await db.select()
+        .from(predefinedServiceCategories)
+        .where(eq(predefinedServiceCategories.isActive, true))
+        .orderBy(asc(predefinedServiceCategories.order), asc(predefinedServiceCategories.name));
+      
+      res.json(categories);
+    } catch (error) {
+      console.error("Error fetching predefined categories:", error);
+      res.status(500).json({ message: "Failed to fetch predefined categories" });
+    }
+  });
+
+  // Add predefined categories to salon
+  app.post('/api/salons/:salonId/add-predefined-categories', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user?.id;
+      const { salonId } = req.params;
+      const { categoryIds } = req.body; // Array of predefined category IDs
+
+      // Verify salon ownership
+      const [salon] = await db.select()
+        .from(salons)
+        .where(eq(salons.id, salonId));
+
+      if (!salon || salon.ownerId !== userId) {
+        return res.status(403).json({ message: "Not authorized to manage categories for this salon" });
+      }
+
+      if (!Array.isArray(categoryIds) || categoryIds.length === 0) {
+        return res.status(400).json({ message: "Please select at least one category" });
+      }
+
+      // Get the predefined categories
+      const predefinedCategories = await db.select()
+        .from(predefinedServiceCategories)
+        .where(inArray(predefinedServiceCategories.id, categoryIds));
+
+      // Create service categories for each selected predefined category
+      const newCategories = await Promise.all(
+        predefinedCategories.map((predefinedCat) =>
+          db.insert(serviceCategories).values({
+            salonId,
+            predefinedCategoryId: predefinedCat.id,
+            name: predefinedCat.name,
+            description: predefinedCat.description,
+            icon: predefinedCat.icon,
+            color: predefinedCat.color,
+            order: predefinedCat.order,
+            isActive: true
+          }).returning()
+        )
+      );
+
+      res.json({ 
+        message: "Categories added successfully",
+        categories: newCategories.flat()
+      });
+    } catch (error) {
+      console.error("Error adding predefined categories:", error);
+      res.status(500).json({ message: "Failed to add categories" });
+    }
+  });
+
+  // Get predefined services by category
+  app.get('/api/predefined-services', async (req, res) => {
+    try {
+      const { categoryId } = req.query;
+      
+      const query = db.select()
+        .from(predefinedServices)
+        .where(eq(predefinedServices.isActive, true));
+
+      if (categoryId) {
+        query.where(eq(predefinedServices.categoryId, categoryId as string));
+      }
+
+      const services = await query.orderBy(asc(predefinedServices.order), asc(predefinedServices.name));
+      res.json(services);
+    } catch (error) {
+      console.error("Error fetching predefined services:", error);
+      res.status(500).json({ message: "Failed to fetch predefined services" });
+    }
+  });
+
+  // Add predefined services to salon
+  app.post('/api/salons/:salonId/add-predefined-services', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user?.id;
+      const { salonId } = req.params;
+      const { services: servicesToAdd } = req.body; // Array of { predefinedServiceId, price, duration }
+
+      // Verify salon ownership
+      const [salon] = await db.select()
+        .from(salons)
+        .where(eq(salons.id, salonId));
+
+      if (!salon || salon.ownerId !== userId) {
+        return res.status(403).json({ message: "Not authorized to manage services for this salon" });
+      }
+
+      if (!Array.isArray(servicesToAdd) || servicesToAdd.length === 0) {
+        return res.status(400).json({ message: "Please select at least one service" });
+      }
+
+      // Get the predefined services
+      const predefinedServicesList = await db.select()
+        .from(predefinedServices)
+        .where(inArray(predefinedServices.id, servicesToAdd.map(s => s.predefinedServiceId)));
+
+      // Create services for each selected predefined service
+      const newServices = await Promise.all(
+        servicesToAdd.map(async (serviceData: any) => {
+          const predefinedService = predefinedServicesList.find(s => s.id === serviceData.predefinedServiceId);
+          if (!predefinedService) return null;
+
+          const servicePrice = serviceData.priceOverride ?? serviceData.price ?? predefinedService.basePrice;
+          const serviceDuration = serviceData.duration ?? predefinedService.estimatedDuration ?? 30;
+
+          const [newService] = await db.insert(services).values({
+            salonId,
+            predefinedServiceId: predefinedService.id,
+            name: predefinedService.name,
+            description: predefinedService.description,
+            price: servicePrice,
+            duration: serviceDuration,
+            isActive: true
+          }).returning();
+          
+          return newService;
+        })
+      );
+
+      res.json({ 
+        message: "Services added successfully",
+        services: newServices.filter(Boolean)
+      });
+    } catch (error) {
+      console.error("Error adding predefined services:", error);
+      res.status(500).json({ message: "Failed to add services" });
     }
   });
 
@@ -8162,25 +8315,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post('/api/owner/salon/offers', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user?.id;
-      // Transform the data to match schema expectations (Drizzle expects strings for decimal fields)
+      
+      if (!userId) {
+        return res.status(401).json({ message: "Not authenticated" });
+      }
+
+      // Transform the data to match schema expectations
       const transformedData = {
         ...req.body,
-        discountValue: req.body.discountValue.toString(),
+        discountValue: req.body.discountValue?.toString() || "0",
         minOrderAmount: req.body.minOrderAmount ? req.body.minOrderAmount.toString() : "0",
         maxDiscountAmount: req.body.maxDiscountAmount ? req.body.maxDiscountAmount.toString() : null,
+        // Convert ISO strings to Date objects for Drizzle/Zod validation
         validFrom: new Date(req.body.validFrom),
         validUntil: new Date(req.body.validUntil),
-        maxUsagePerCustomer: parseInt(req.body.maxUsagePerCustomer),
+        maxUsagePerCustomer: parseInt(req.body.maxUsagePerCustomer || "1"),
         maxTotalUsage: req.body.maxTotalUsage ? parseInt(req.body.maxTotalUsage) : null,
         priority: parseInt(req.body.priority || "0"),
         applicableServices: req.body.applicableServices || [],
         isApplicableToAllServices: req.body.isApplicableToAllServices ?? true,
         serviceSpecificDiscounts: req.body.serviceSpecificDiscounts ? JSON.stringify(req.body.serviceSpecificDiscounts) : null,
       };
+
+      console.log("Transformed data before validation:", transformedData);
       
       const offerData = insertSalonOfferSchema.parse(transformedData);
       
-      // First get the salon for this owner
+      console.log("Offer data after validation:", offerData);
+      
+      // Get the salon for this owner
       const [salon] = await db.select()
         .from(salons)
         .where(eq(salons.ownerId, userId));
@@ -8193,8 +8356,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
         ...offerData,
         salonId: salon.id,
         createdBy: userId,
-        promoCode: offerData.promoCode || null,
-        serviceSpecificDiscounts: transformedData.serviceSpecificDiscounts,
       }).returning();
       
       // Fire-and-forget: notify followers about the new offer
@@ -8205,7 +8366,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(newOffer);
     } catch (error) {
       console.error("Error creating salon offer:", error);
-      res.status(500).json({ message: "Failed to create offer" });
+      const errorMessage = error instanceof Error ? error.message : JSON.stringify(error);
+      console.error("Error details:", errorMessage);
+      res.status(500).json({ message: "Failed to create offer", error: errorMessage });
     }
   });
 
@@ -8215,15 +8378,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const userId = req.user?.id;
       const { offerId } = req.params;
       
-      // Transform the data to match schema expectations (Drizzle expects strings for decimal fields)
+      // Transform the data to match schema expectations
       const transformedData = {
         ...req.body,
-        discountValue: req.body.discountValue.toString(),
+        discountValue: req.body.discountValue?.toString() || "0",
         minOrderAmount: req.body.minOrderAmount ? req.body.minOrderAmount.toString() : "0",
         maxDiscountAmount: req.body.maxDiscountAmount ? req.body.maxDiscountAmount.toString() : null,
+        // Convert ISO strings to Date objects for Drizzle/Zod validation
         validFrom: new Date(req.body.validFrom),
         validUntil: new Date(req.body.validUntil),
-        maxUsagePerCustomer: parseInt(req.body.maxUsagePerCustomer),
+        maxUsagePerCustomer: parseInt(req.body.maxUsagePerCustomer || "1"),
         maxTotalUsage: req.body.maxTotalUsage ? parseInt(req.body.maxTotalUsage) : null,
         priority: parseInt(req.body.priority || "0"),
         applicableServices: req.body.applicableServices || [],
@@ -8253,7 +8417,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(updatedOffer);
     } catch (error) {
       console.error("Error updating salon offer:", error);
-      res.status(500).json({ message: "Failed to update offer" });
+      const errorMessage = error instanceof Error ? error.message : JSON.stringify(error);
+      console.error("Error details:", errorMessage);
+      res.status(500).json({ message: "Failed to update offer", error: errorMessage });
     }
   });
 

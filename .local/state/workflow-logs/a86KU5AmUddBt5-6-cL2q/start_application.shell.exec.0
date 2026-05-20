@@ -1,0 +1,200 @@
+[1G[0K⠙[1G[0K
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+[1G[0K⠙[1G[0KSendGrid API key not configured. Email service will not work.
+Gmail transporter initialized successfully
+Twilio client initialized successfully
+🔧 Cashfree Environment: PRODUCTION
+🔧 Cashfree Base URL: https://api.cashfree.com/pg
+✅ Cashfree payment gateway initialized successfully
+1:03:27 PM [express] serving on port 5000
+📅 Starting booking notification scheduler...
+Email service is ready
+Browserslist: browsers data (caniuse-lite) is 18 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+1:04:49 PM [express] GET /api/auth/user 401 in 2ms
+1:04:50 PM [express] GET /api/auth/session-check 200 in 1ms :: {"isImpersonating":false,"originalAdm…
+1:04:51 PM [express] GET /api/salons/nearby 200 in 1387ms :: [{"id":"4d9f44bc-3e63-41ee-8344-1c99f07…
+1:04:51 PM [express] GET /api/salons/featured 200 in 1394ms :: [{"id":"460ced0f-b191-40ca-b9f6-356f8…
+1:04:52 PM [express] GET /api/salons/460ced0f-b191-40ca-b9f6-356f8ccb466e/staff 200 in 232ms :: []
+1:04:52 PM [express] GET /api/salons/460ced0f-b191-40ca-b9f6-356f8ccb466e/offers 200 in 232ms :: []
+1:04:52 PM [express] GET /api/salons/4249ff77-1e64-49cd-86f8-a0b43a9b2642/offers 200 in 232ms :: []
+1:04:52 PM [express] GET /api/salons/4249ff77-1e64-49cd-86f8-a0b43a9b2642/staff 200 in 233ms :: [{"i…
+1:04:52 PM [express] GET /api/salons/460ced0f-b191-40ca-b9f6-356f8ccb466e/working-hours 200 in 924ms…
+1:04:52 PM [express] GET /api/salons/8e888fae-b066-4423-b89f-d2be8406dac9/working-hours 200 in 938ms…
+1:04:52 PM [express] GET /api/salons/8e888fae-b066-4423-b89f-d2be8406dac9/offers 200 in 946ms :: []
+1:04:52 PM [express] GET /api/salons/8e888fae-b066-4423-b89f-d2be8406dac9/staff 200 in 949ms :: [{"i…
+1:04:53 PM [express] GET /api/salons/4249ff77-1e64-49cd-86f8-a0b43a9b2642/working-hours 200 in 238ms…
+1:04:53 PM [express] GET /api/salons/70c56a53-af63-4186-a882-f55c74106536/offers 200 in 237ms :: [{"…
+1:04:53 PM [express] GET /api/salons/70c56a53-af63-4186-a882-f55c74106536/staff 200 in 235ms :: [{"i…
+1:04:53 PM [express] GET /api/salons/4215064b-a872-4920-baf9-6cf2e3d3ef7b/offers 200 in 238ms :: []
+1:04:53 PM [express] GET /api/salons/70c56a53-af63-4186-a882-f55c74106536/working-hours 200 in 232ms…
+1:04:53 PM [express] GET /api/salons/4215064b-a872-4920-baf9-6cf2e3d3ef7b/staff 200 in 237ms :: [{"i…
+1:04:53 PM [express] GET /api/salons/4215064b-a872-4920-baf9-6cf2e3d3ef7b/working-hours 200 in 231ms…
+1:04:53 PM [express] GET /api/salons/4d9f44bc-3e63-41ee-8344-1c99f076f9a1/offers 200 in 236ms :: []
+1:04:53 PM [express] GET /api/salons/4d9f44bc-3e63-41ee-8344-1c99f076f9a1/staff 200 in 235ms :: [{"i…
+1:04:53 PM [express] GET /api/salons/4d9f44bc-3e63-41ee-8344-1c99f076f9a1/working-hours 200 in 238ms…
+1:04:53 PM [express] GET /api/salons/4ee90960-f347-4c26-b59a-bb93449499ac/offers 200 in 231ms :: []
+1:04:53 PM [express] GET /api/salons/4ee90960-f347-4c26-b59a-bb93449499ac/staff 200 in 237ms :: [{"i…
+1:04:54 PM [express] GET /api/salons/4ee90960-f347-4c26-b59a-bb93449499ac/working-hours 200 in 231ms…
+1:04:54 PM [express] GET /api/salons/db7c4eb4-15e2-4b90-8b1d-f6777802730d/offers 200 in 236ms :: []
+1:04:54 PM [express] GET /api/salons/db7c4eb4-15e2-4b90-8b1d-f6777802730d/staff 200 in 239ms :: [{"i…
+1:04:54 PM [express] GET /api/salons/db7c4eb4-15e2-4b90-8b1d-f6777802730d/working-hours 200 in 235ms…
+1:04:54 PM [express] GET /api/salons/2b789e98-2263-4bcd-8715-d5858718cf42/offers 200 in 232ms :: []
+1:04:54 PM [express] GET /api/salons/2b789e98-2263-4bcd-8715-d5858718cf42/staff 200 in 237ms :: []
+1:04:54 PM [express] GET /api/salons/2b789e98-2263-4bcd-8715-d5858718cf42/working-hours 200 in 231ms…
+1:04:54 PM [express] GET /api/salons/fe63418f-6491-4cf9-b7a3-ef612523c546/offers 200 in 235ms :: []
+1:04:55 PM [express] GET /api/salons/fe63418f-6491-4cf9-b7a3-ef612523c546/staff 200 in 236ms :: []
+1:04:55 PM [express] GET /api/salons/675c2a8c-dd35-4fab-a5a4-8b5c7107b2bb/offers 200 in 232ms :: []
+1:04:55 PM [express] GET /api/salons/fe63418f-6491-4cf9-b7a3-ef612523c546/working-hours 200 in 238ms…
+1:04:55 PM [express] GET /api/salons/675c2a8c-dd35-4fab-a5a4-8b5c7107b2bb/staff 200 in 235ms :: []
+1:04:55 PM [express] GET /api/salons/675c2a8c-dd35-4fab-a5a4-8b5c7107b2bb/working-hours 200 in 240ms…
+1:04:55 PM [express] GET /api/salons/ab942c8a-6fe8-49ae-9a78-84a34787a8de/offers 200 in 231ms :: []
+Accessing object: /objects/uploads/8a79440b-07a7-4089-a282-2238796eed30
+Accessing object: /objects/uploads/f8d603d0-3306-4b84-b35a-abb521976e41
+Accessing object: /objects/uploads/b18d8a67-c40b-4c89-ba26-bf356e5e29cd
+Accessing object: /objects/uploads/d1fbeae8-0fd5-41fd-b4eb-2f1e4f41b456
+1:04:55 PM [express] GET /api/salons/ab942c8a-6fe8-49ae-9a78-84a34787a8de/staff 200 in 232ms :: [{"i…
+1:04:55 PM [express] GET /api/salons/ab942c8a-6fe8-49ae-9a78-84a34787a8de/working-hours 200 in 246ms…
+Serving object: /objects/uploads/f8d603d0-3306-4b84-b35a-abb521976e41
+Accessing object: /objects/uploads/48fe60bf-5c94-48a3-bfb8-57168bc097e3
+Serving object: /objects/uploads/8a79440b-07a7-4089-a282-2238796eed30
+Serving object: /objects/uploads/b18d8a67-c40b-4c89-ba26-bf356e5e29cd
+Serving object: /objects/uploads/d1fbeae8-0fd5-41fd-b4eb-2f1e4f41b456
+Serving object: /objects/uploads/48fe60bf-5c94-48a3-bfb8-57168bc097e3
+Accessing object: /objects/uploads/69ef8369-4f1c-4e40-aa28-ba1fa22c427e
+Serving object: /objects/uploads/69ef8369-4f1c-4e40-aa28-ba1fa22c427e
+Accessing object: /objects/uploads/04dbb0bb-0d5b-4950-8ed2-2fe84932bfb4
+Serving object: /objects/uploads/04dbb0bb-0d5b-4950-8ed2-2fe84932bfb4
+Accessing object: /objects/uploads/c04fb169-5e33-4fd2-b132-edcc943347b7
+Serving object: /objects/uploads/c04fb169-5e33-4fd2-b132-edcc943347b7
+Accessing object: /objects/uploads/08c216fc-fb0f-4c88-88a5-d86738c33c67
+Serving object: /objects/uploads/08c216fc-fb0f-4c88-88a5-d86738c33c67
+Accessing object: /objects/uploads/4db55e46-ca9e-4fa6-9f52-3863f0ff62cc
+Serving object: /objects/uploads/4db55e46-ca9e-4fa6-9f52-3863f0ff62cc
+1:05:53 PM [express] GET /api/salons/70c56a53-af63-4186-a882-f55c74106536/follower-count 200 in 925m…
+1:05:53 PM [express] GET /api/salons/70c56a53-af63-4186-a882-f55c74106536 200 in 923ms :: {"id":"70c…
+1:06:21 PM [express] GET /api/salons/70c56a53-af63-4186-a882-f55c74106536/services-by-category 200 i…
+1:06:21 PM [express] POST /api/salons/70c56a53-af63-4186-a882-f55c74106536/profile-visit 200 in 1160…
+Fetching manual time slots for salon 70c56a53-af63-4186-a882-f55c74106536 on date 2026-04-15, service: undefined, staff: undefined
+[DEBUG] Fetching manual time slots for salon 70c56a53-af63-4186-a882-f55c74106536 on date 2026-04-15, service: undefined, staff: undefined
+Accessing object: /objects/uploads/7f1132f9-5f11-46d2-b8de-3ff33ca494de
+Fetching manual time slots for salon 70c56a53-af63-4186-a882-f55c74106536 on date 2026-04-16, service: undefined, staff: undefined
+[DEBUG] Fetching manual time slots for salon 70c56a53-af63-4186-a882-f55c74106536 on date 2026-04-16, service: undefined, staff: undefined
+Accessing object: /objects/uploads/7d85a931-8d4c-4edf-8d18-c3ce9fe53aee
+Accessing object: /objects/uploads/85445dc6-88d8-4eab-975a-2dcd57b5a9d7.jpg
+Accessing object: /objects/uploads/7a67c893-7e09-4a44-8d7c-708de22ab400.jpg
+Serving object: /objects/uploads/7d85a931-8d4c-4edf-8d18-c3ce9fe53aee
+Serving object: /objects/uploads/7f1132f9-5f11-46d2-b8de-3ff33ca494de
+Serving object: /objects/uploads/85445dc6-88d8-4eab-975a-2dcd57b5a9d7.jpg
+Serving object: /objects/uploads/7a67c893-7e09-4a44-8d7c-708de22ab400.jpg
+[DEBUG] Found 16 manually created time slots
+[DEBUG] Returning 16 manually created slots
+Found 16 manually created time slots
+[DEBUG] First 3 slots: [{"start":"09:00","available":true},{"start":"09:30","available":true},{"start":"10:00","available":true}]
+[DEBUG] UTC time: 13:06:31 GMT+0000 (Coordinated Universal Time), IST time: 18:36:31 GMT+0000 (Coordinated Universal Time)
+[DEBUG] Selected date: Wed Apr 15 2026, IST Today: Wed Apr 15 2026, Is today: true
+[DEBUG] Current IST time in minutes: 1116 (18:36)
+[DEBUG] Slot 09:00 - Start time minutes: 540, Available: true, Is future: false
+[DEBUG] Slot 09:30 - Start time minutes: 570, Available: true, Is future: false
+[DEBUG] Slot 10:00 - Start time minutes: 600, Available: true, Is future: false
+[DEBUG] Slot 10:30 - Start time minutes: 630, Available: true, Is future: false
+[DEBUG] Slot 11:00 - Start time minutes: 660, Available: true, Is future: false
+[DEBUG] Slot 11:30 - Start time minutes: 690, Available: true, Is future: false
+[DEBUG] Slot 12:00 - Start time minutes: 720, Available: true, Is future: false
+[DEBUG] Slot 12:30 - Start time minutes: 750, Available: true, Is future: false
+[DEBUG] Slot 14:00 - Start time minutes: 840, Available: true, Is future: false
+[DEBUG] Slot 14:30 - Start time minutes: 870, Available: true, Is future: false
+[DEBUG] Slot 15:00 - Start time minutes: 900, Available: true, Is future: false
+[DEBUG] Slot 15:30 - Start time minutes: 930, Available: true, Is future: false
+[DEBUG] Slot 16:00 - Start time minutes: 960, Available: true, Is future: false
+[DEBUG] Slot 16:30 - Start time minutes: 990, Available: true, Is future: false
+[DEBUG] Slot 17:00 - Start time minutes: 1020, Available: true, Is future: false
+[DEBUG] Slot 17:30 - Start time minutes: 1050, Available: true, Is future: false
+[DEBUG] Filtered 16 slots down to 0 for today using IST
+Returning 0 available slots after filtering
+1:06:31 PM [express] GET /api/salons/70c56a53-af63-4186-a882-f55c74106536/time-slots 200 in 869ms ::…
+[DEBUG] Found 16 manually created time slots
+[DEBUG] Returning 16 manually created slots
+Found 16 manually created time slots
+[DEBUG] First 3 slots: [{"start":"09:00","available":true},{"start":"09:30","available":true},{"start":"10:00","available":true}]
+[DEBUG] UTC time: 13:06:31 GMT+0000 (Coordinated Universal Time), IST time: 18:36:31 GMT+0000 (Coordinated Universal Time)
+[DEBUG] Selected date: Thu Apr 16 2026, IST Today: Wed Apr 15 2026, Is today: false
+Returning 16 available slots after filtering
+1:06:31 PM [express] GET /api/salons/70c56a53-af63-4186-a882-f55c74106536/time-slots 200 in 1107ms :…
+Accessing object: /objects/uploads/36d360a1-8e7c-47f2-a25e-00b2d9523d29.jpg
+Serving object: /objects/uploads/36d360a1-8e7c-47f2-a25e-00b2d9523d29.jpg
+Accessing object: /objects/uploads/81a07cfe-e0de-46c0-bfc6-ff975ac228f1.jpg
+Serving object: /objects/uploads/81a07cfe-e0de-46c0-bfc6-ff975ac228f1.jpg
+Accessing object: /objects/uploads/341539e7-73e4-4de5-a3e3-32bd7cfa01ab.jpg
+Accessing object: /objects/uploads/a641c982-e27b-45c1-9680-88760d89b7d5
+Serving object: /objects/uploads/341539e7-73e4-4de5-a3e3-32bd7cfa01ab.jpg
+Serving object: /objects/uploads/a641c982-e27b-45c1-9680-88760d89b7d5
+Accessing object: /objects/uploads/cd51972f-b183-4535-acdc-3adb361eb29a
+Accessing object: /objects/uploads/d4790e1d-63c8-4b8f-9252-922fbda05130
+Serving object: /objects/uploads/cd51972f-b183-4535-acdc-3adb361eb29a
+Serving object: /objects/uploads/d4790e1d-63c8-4b8f-9252-922fbda05130
+Accessing object: /objects/uploads/fd490caa-ca4e-49d9-b1de-71a701fb35cc
+Accessing object: /objects/uploads/5216151e-6cf8-4e29-99e4-9718cf650f29
+Accessing object: /objects/uploads/6cfc8e2a-fc33-4039-a9c5-1b9cde74c57c
+Accessing object: /objects/uploads/ebe36726-7c2d-4f7c-9b49-206399b35e7f
+Serving object: /objects/uploads/fd490caa-ca4e-49d9-b1de-71a701fb35cc
+Serving object: /objects/uploads/5216151e-6cf8-4e29-99e4-9718cf650f29
+Serving object: /objects/uploads/ebe36726-7c2d-4f7c-9b49-206399b35e7f
+Serving object: /objects/uploads/6cfc8e2a-fc33-4039-a9c5-1b9cde74c57c
+Accessing object: /objects/uploads/f9875556-a9bb-4beb-b239-da8fa194366d
+Serving object: /objects/uploads/f9875556-a9bb-4beb-b239-da8fa194366d
+Accessing object: /objects/uploads/044c60c8-54e2-4e6d-8500-42abb22e950e
+Accessing object: /objects/uploads/02d7c3c0-cfd0-4e6a-a7d2-0e5e181576ae
+Serving object: /objects/uploads/044c60c8-54e2-4e6d-8500-42abb22e950e
+Accessing object: /objects/uploads/e3845f9e-7bec-474c-8f68-2d18bbf8de9e
+Serving object: /objects/uploads/02d7c3c0-cfd0-4e6a-a7d2-0e5e181576ae
+Accessing object: /objects/uploads/a1c1db73-53e1-4228-b23f-fa714a81a6d6
+Serving object: /objects/uploads/e3845f9e-7bec-474c-8f68-2d18bbf8de9e
+Accessing object: /objects/uploads/495b3244-9e9c-4805-a89d-d418e1e0f211
+Accessing object: /objects/uploads/e15d5dc8-46cf-4836-99c5-bb2d0c2a80f4
+Serving object: /objects/uploads/a1c1db73-53e1-4228-b23f-fa714a81a6d6
+Serving object: /objects/uploads/495b3244-9e9c-4805-a89d-d418e1e0f211
+Serving object: /objects/uploads/e15d5dc8-46cf-4836-99c5-bb2d0c2a80f4
+Accessing object: /objects/uploads/e083fc69-0006-4c13-bd9a-de392e12207b
+Accessing object: /objects/uploads/551b1603-2497-43f3-9247-33d7d11b666c
+Serving object: /objects/uploads/e083fc69-0006-4c13-bd9a-de392e12207b
+Serving object: /objects/uploads/551b1603-2497-43f3-9247-33d7d11b666c
+Accessing object: /objects/uploads/9dcd7a80-d936-4e15-a5df-13eac41585e3
+Accessing object: /objects/uploads/65b24623-580d-4e03-9a88-bb4c882f0c9e
+Accessing object: /objects/uploads/9663ae6a-51dc-4d20-96d9-469a17a2ab2d
+Accessing object: /objects/uploads/57d2f045-7168-45f3-ad96-91afccf51abf
+Serving object: /objects/uploads/9dcd7a80-d936-4e15-a5df-13eac41585e3
+Serving object: /objects/uploads/65b24623-580d-4e03-9a88-bb4c882f0c9e
+Serving object: /objects/uploads/9663ae6a-51dc-4d20-96d9-469a17a2ab2d
+Serving object: /objects/uploads/57d2f045-7168-45f3-ad96-91afccf51abf
+Accessing object: /objects/uploads/1a68d1a0-56f6-4d46-b0bb-510cff0cede4
+Accessing object: /objects/uploads/b661abec-8eab-44be-8a1c-d150ba54d305
+Serving object: /objects/uploads/1a68d1a0-56f6-4d46-b0bb-510cff0cede4
+Accessing object: /objects/uploads/327a4482-7bdb-4c93-b327-0a7075c645d4
+Serving object: /objects/uploads/b661abec-8eab-44be-8a1c-d150ba54d305
+Accessing object: /objects/uploads/f60abbeb-a741-4d95-8c31-3577361476fd
+Serving object: /objects/uploads/327a4482-7bdb-4c93-b327-0a7075c645d4
+Accessing object: /objects/uploads/bf10e4cc-a908-4b9f-b8ed-828a83899663
+Accessing object: /objects/uploads/f1cbcf13-1ca7-4fdb-a95e-01bdda2444ac
+Serving object: /objects/uploads/f60abbeb-a741-4d95-8c31-3577361476fd
+Serving object: /objects/uploads/f1cbcf13-1ca7-4fdb-a95e-01bdda2444ac
+Serving object: /objects/uploads/bf10e4cc-a908-4b9f-b8ed-828a83899663
+Accessing object: /objects/uploads/89a16524-a5b7-418c-8cea-0065260522fc
+Serving object: /objects/uploads/89a16524-a5b7-418c-8cea-0065260522fc
+Accessing object: /objects/uploads/1a34308c-6ca8-435e-b3ab-c875b713a935
+Accessing object: /objects/uploads/4f5bc7a0-b858-4235-aa46-3cbdf814b241
+Accessing object: /objects/uploads/f3fd537a-54f3-431b-8f48-31637c19da25
+Accessing object: /objects/uploads/7032ac7e-3716-4cb5-8f17-27fb1df630d9
+Serving object: /objects/uploads/1a34308c-6ca8-435e-b3ab-c875b713a935
+Serving object: /objects/uploads/4f5bc7a0-b858-4235-aa46-3cbdf814b241
+Serving object: /objects/uploads/f3fd537a-54f3-431b-8f48-31637c19da25
+Accessing object: /objects/uploads/9be3badd-826e-4a1b-b872-9c1512168c83
+Serving object: /objects/uploads/7032ac7e-3716-4cb5-8f17-27fb1df630d9
+Serving object: /objects/uploads/9be3badd-826e-4a1b-b872-9c1512168c83
+Accessing object: /objects/uploads/4db55e46-ca9e-4fa6-9f52-3863f0ff62cc
+Serving object: /objects/uploads/4db55e46-ca9e-4fa6-9f52-3863f0ff62cc
+🔄 Checking for booking notifications...
+🔄 Checking for booking notifications...

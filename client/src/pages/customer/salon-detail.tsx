@@ -12,7 +12,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { toast } from "@/hooks/use-toast";
 import { 
   ArrowLeft, Star, MapPin, Phone, Mail, Clock, Users, Calendar as CalendarIcon,
-  Scissors, Heart, Share2, CheckCircle, IndianRupee, User, Camera, X, Eye,
+  Scissors, Heart, Share2, CheckCircle, IndianRupee, User, Camera, X, Eye, Check,
   ChevronLeft, ChevronRight, Video, HelpCircle, ChevronDown, ChevronUp, Crown, Building2, MessageSquare, Edit, Trash2, Navigation, Bell, BellOff
 } from "lucide-react";
 import { SiInstagram } from "react-icons/si";
@@ -1367,17 +1367,39 @@ export default function SalonDetail() {
                               
                               {/* Services in this category */}
                               <div className="space-y-3">
-                                {category.services && category.services.length > 0 ? category.services.map((service: Service) => (
-                                  <div key={service.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-3 sm:p-4 border rounded-lg hover:bg-gray-50 space-y-2 sm:space-y-0 ml-4">
-                                    <div className="flex-1 min-w-0">
-                                      <h4 className="font-semibold text-blue-600 text-sm sm:text-base">{service.name}</h4>
-                                      <p className="text-xs sm:text-sm text-gray-600 line-clamp-2">{service.description}</p>
-                                      <div className="flex items-center mt-1 text-xs sm:text-sm text-gray-500">
-                                        <Clock className="h-3 w-3 mr-1" />
-                                        {service.duration} mins
+                                {category.services && category.services.length > 0 ? category.services.map((service: Service) => {
+                                  const isSelected = form.watch("serviceIds")?.includes(service.id);
+                                  return (
+                                  <div 
+                                    key={service.id} 
+                                    onClick={() => {
+                                      const currentSelections = form.getValues("serviceIds") || [];
+                                      if (isSelected) {
+                                        form.setValue("serviceIds", currentSelections.filter(id => id !== service.id), { shouldValidate: true });
+                                      } else {
+                                        form.setValue("serviceIds", [...currentSelections, service.id], { shouldValidate: true });
+                                        // Open dialog to encourage completing the booking
+                                        setBookingDialogOpen(true);
+                                      }
+                                    }}
+                                    className={`flex flex-col sm:flex-row sm:items-center justify-between p-3 sm:p-4 border rounded-lg cursor-pointer transition-colors duration-200 space-y-2 sm:space-y-0 ml-4 ${isSelected ? "bg-blue-50 border-blue-500 shadow-sm" : "hover:bg-gray-50 border-gray-200"}`}
+                                  >
+                                    <div className="flex-1 min-w-0 flex items-start">
+                                      <div className="mr-3 mt-1 cursor-pointer flex-shrink-0">
+                                        <div className={`w-5 h-5 rounded border flex items-center justify-center ${isSelected ? 'bg-blue-600 border-blue-600 text-white' : 'border-gray-300'}`}>
+                                          {isSelected && <Check className="w-3.5 h-3.5" />}
+                                        </div>
+                                      </div>
+                                      <div>
+                                        <h4 className="font-semibold text-blue-600 text-sm sm:text-base">{service.name}</h4>
+                                        <p className="text-xs sm:text-sm text-gray-600 line-clamp-2">{service.description}</p>
+                                        <div className="flex items-center mt-1 text-xs sm:text-sm text-gray-500">
+                                          <Clock className="h-3 w-3 mr-1" />
+                                          {service.duration} mins
+                                        </div>
                                       </div>
                                     </div>
-                                    <div className="text-left sm:text-right flex-shrink-0">
+                                    <div className="text-left sm:text-right flex-shrink-0 ml-8 sm:ml-0 mt-2 sm:mt-0">
                                       {(() => {
                                         const discountInfo = calculateServiceDiscountedPrice(service);
                                         if (discountInfo) {
@@ -1411,7 +1433,8 @@ export default function SalonDetail() {
                                       })()}
                                     </div>
                                   </div>
-                                )) : (
+                                  );
+                                }) : (
                                   <div className="text-sm text-gray-500 ml-4 py-2">
                                     No services in this category
                                   </div>

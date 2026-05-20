@@ -218,6 +218,11 @@ function Router() {
                   <OwnerDashboard />
                 </Layout>
               </Route>
+              <Route path="/shopkeeper/categories">
+                <Layout>
+                  <OwnerDashboard initialTab="categories" />
+                </Layout>
+              </Route>
               {/* Alias routes so notifications and links always work */}
               <Route path="/owner/dashboard">
                 <Layout>

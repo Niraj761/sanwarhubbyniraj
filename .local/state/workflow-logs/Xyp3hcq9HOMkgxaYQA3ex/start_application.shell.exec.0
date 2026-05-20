@@ -1,0 +1,426 @@
+[1G[0K⠙[1G[0K
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+[1G[0K⠙[1G[0KSendGrid API key not configured. Email service will not work.
+Gmail transporter initialized successfully
+Twilio client initialized successfully
+🔧 Cashfree Environment: PRODUCTION
+🔧 Cashfree Base URL: https://api.cashfree.com/pg
+✅ Cashfree payment gateway initialized successfully
+1:26:21 PM [express] serving on port 5000
+Email service is ready
+📅 Starting booking notification scheduler...
+Browserslist: browsers data (caniuse-lite) is 18 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+❌ Error in auto-cancel check: error: Your account or project has exceeded the compute time quota. Upgrade your plan to increase limits.
+    at [90mfile:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1345:74
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+    at async NeonPreparedQuery.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/neon-serverless/session.ts:102:18[90m)[39m
+    at async checkAndAutoCancelPendingBookings [90m(/home/runner/workspace/[39mserver/booking-scheduler.ts:21:26[90m)[39m
+    at async Timeout._onTimeout [90m(/home/runner/workspace/[39mserver/booking-scheduler.ts:271:5[90m)[39m {
+  length: [33m119[39m,
+  severity: [32m'ERROR'[39m,
+  code: [32m'XX000'[39m,
+  detail: [90mundefined[39m,
+  hint: [90mundefined[39m,
+  position: [90mundefined[39m,
+  internalPosition: [90mundefined[39m,
+  internalQuery: [90mundefined[39m,
+  where: [90mundefined[39m,
+  schema: [90mundefined[39m,
+  table: [90mundefined[39m,
+  column: [90mundefined[39m,
+  dataType: [90mundefined[39m,
+  constraint: [90mundefined[39m,
+  file: [90mundefined[39m,
+  line: [90mundefined[39m,
+  routine: [90mundefined[39m
+}
+❌ Error checking reminders: error: Your account or project has exceeded the compute time quota. Upgrade your plan to increase limits.
+    at [90mfile:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1345:74
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+    at async NeonPreparedQuery.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/neon-serverless/session.ts:102:18[90m)[39m
+    at async checkAndSendReminders [90m(/home/runner/workspace/[39mserver/booking-scheduler.ts:103:30[90m)[39m
+    at async Timeout._onTimeout [90m(/home/runner/workspace/[39mserver/booking-scheduler.ts:272:5[90m)[39m {
+  length: [33m119[39m,
+  severity: [32m'ERROR'[39m,
+  code: [32m'XX000'[39m,
+  detail: [90mundefined[39m,
+  hint: [90mundefined[39m,
+  position: [90mundefined[39m,
+  internalPosition: [90mundefined[39m,
+  internalQuery: [90mundefined[39m,
+  where: [90mundefined[39m,
+  schema: [90mundefined[39m,
+  table: [90mundefined[39m,
+  column: [90mundefined[39m,
+  dataType: [90mundefined[39m,
+  constraint: [90mundefined[39m,
+  file: [90mundefined[39m,
+  line: [90mundefined[39m,
+  routine: [90mundefined[39m
+}
+❌ Error checking completions: error: Your account or project has exceeded the compute time quota. Upgrade your plan to increase limits.
+    at [90mfile:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1345:74
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+    at async NeonPreparedQuery.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/neon-serverless/session.ts:102:18[90m)[39m
+    at async checkAndSendCompletionEmails [90m(/home/runner/workspace/[39mserver/booking-scheduler.ts:139:39[90m)[39m
+    at async Timeout._onTimeout [90m(/home/runner/workspace/[39mserver/booking-scheduler.ts:273:5[90m)[39m {
+  length: [33m119[39m,
+  severity: [32m'ERROR'[39m,
+  code: [32m'XX000'[39m,
+  detail: [90mundefined[39m,
+  hint: [90mundefined[39m,
+  position: [90mundefined[39m,
+  internalPosition: [90mundefined[39m,
+  internalQuery: [90mundefined[39m,
+  where: [90mundefined[39m,
+  schema: [90mundefined[39m,
+  table: [90mundefined[39m,
+  column: [90mundefined[39m,
+  dataType: [90mundefined[39m,
+  constraint: [90mundefined[39m,
+  file: [90mundefined[39m,
+  line: [90mundefined[39m,
+  routine: [90mundefined[39m
+}
+1:26:40 PM [express] GET /api/auth/user 401 in 2ms
+1:26:41 PM [express] GET /api/auth/session-check 200 in 1ms :: {"isImpersonating":false,"originalAdm…
+Error fetching featured salons: error: Your account or project has exceeded the compute time quota. Upgrade your plan to increase limits.
+    at [90mfile:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1345:74
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+    at async NeonPreparedQuery.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/neon-serverless/session.ts:102:18[90m)[39m
+    at async <anonymous> [90m(/home/runner/workspace/[39mserver/routes.ts:540:33[90m)[39m {
+  length: [33m119[39m,
+  severity: [32m'ERROR'[39m,
+  code: [32m'XX000'[39m,
+  detail: [90mundefined[39m,
+  hint: [90mundefined[39m,
+  position: [90mundefined[39m,
+  internalPosition: [90mundefined[39m,
+  internalQuery: [90mundefined[39m,
+  where: [90mundefined[39m,
+  schema: [90mundefined[39m,
+  table: [90mundefined[39m,
+  column: [90mundefined[39m,
+  dataType: [90mundefined[39m,
+  constraint: [90mundefined[39m,
+  file: [90mundefined[39m,
+  line: [90mundefined[39m,
+  routine: [90mundefined[39m
+}
+1:26:42 PM [express] GET /api/salons/featured 500 in 948ms :: {"message":"Failed to fetch featured s…
+Error fetching nearby salons: error: Your account or project has exceeded the compute time quota. Upgrade your plan to increase limits.
+    at [90mfile:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1345:74
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+    at async NeonPreparedQuery.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/neon-serverless/session.ts:102:18[90m)[39m
+    at async <anonymous> [90m(/home/runner/workspace/[39mserver/routes.ts:472:25[90m)[39m {
+  length: [33m119[39m,
+  severity: [32m'ERROR'[39m,
+  code: [32m'XX000'[39m,
+  detail: [90mundefined[39m,
+  hint: [90mundefined[39m,
+  position: [90mundefined[39m,
+  internalPosition: [90mundefined[39m,
+  internalQuery: [90mundefined[39m,
+  where: [90mundefined[39m,
+  schema: [90mundefined[39m,
+  table: [90mundefined[39m,
+  column: [90mundefined[39m,
+  dataType: [90mundefined[39m,
+  constraint: [90mundefined[39m,
+  file: [90mundefined[39m,
+  line: [90mundefined[39m,
+  routine: [90mundefined[39m
+}
+1:26:42 PM [express] GET /api/salons/nearby 500 in 947ms :: {"message":"Failed to fetch nearby salon…
+❌ Error in auto-cancel check: error: Your account or project has exceeded the compute time quota. Upgrade your plan to increase limits.
+    at [90mfile:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1345:74
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+    at async NeonPreparedQuery.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/neon-serverless/session.ts:102:18[90m)[39m
+    at async checkAndAutoCancelPendingBookings [90m(/home/runner/workspace/[39mserver/booking-scheduler.ts:21:26[90m)[39m
+    at async Timeout._onTimeout [90m(/home/runner/workspace/[39mserver/booking-scheduler.ts:243:23[90m)[39m {
+  length: [33m119[39m,
+  severity: [32m'ERROR'[39m,
+  code: [32m'XX000'[39m,
+  detail: [90mundefined[39m,
+  hint: [90mundefined[39m,
+  position: [90mundefined[39m,
+  internalPosition: [90mundefined[39m,
+  internalQuery: [90mundefined[39m,
+  where: [90mundefined[39m,
+  schema: [90mundefined[39m,
+  table: [90mundefined[39m,
+  column: [90mundefined[39m,
+  dataType: [90mundefined[39m,
+  constraint: [90mundefined[39m,
+  file: [90mundefined[39m,
+  line: [90mundefined[39m,
+  routine: [90mundefined[39m
+}
+❌ Error in auto-cancel check: error: Your account or project has exceeded the compute time quota. Upgrade your plan to increase limits.
+    at [90mfile:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1345:74
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+    at async NeonPreparedQuery.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/neon-serverless/session.ts:102:18[90m)[39m
+    at async checkAndAutoCancelPendingBookings [90m(/home/runner/workspace/[39mserver/booking-scheduler.ts:21:26[90m)[39m
+    at async Timeout._onTimeout [90m(/home/runner/workspace/[39mserver/booking-scheduler.ts:243:23[90m)[39m {
+  length: [33m119[39m,
+  severity: [32m'ERROR'[39m,
+  code: [32m'XX000'[39m,
+  detail: [90mundefined[39m,
+  hint: [90mundefined[39m,
+  position: [90mundefined[39m,
+  internalPosition: [90mundefined[39m,
+  internalQuery: [90mundefined[39m,
+  where: [90mundefined[39m,
+  schema: [90mundefined[39m,
+  table: [90mundefined[39m,
+  column: [90mundefined[39m,
+  dataType: [90mundefined[39m,
+  constraint: [90mundefined[39m,
+  file: [90mundefined[39m,
+  line: [90mundefined[39m,
+  routine: [90mundefined[39m
+}
+❌ Error in auto-cancel check: error: Your account or project has exceeded the compute time quota. Upgrade your plan to increase limits.
+    at [90mfile:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1345:74
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+    at async NeonPreparedQuery.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/neon-serverless/session.ts:102:18[90m)[39m
+    at async checkAndAutoCancelPendingBookings [90m(/home/runner/workspace/[39mserver/booking-scheduler.ts:21:26[90m)[39m
+    at async Timeout._onTimeout [90m(/home/runner/workspace/[39mserver/booking-scheduler.ts:243:23[90m)[39m {
+  length: [33m119[39m,
+  severity: [32m'ERROR'[39m,
+  code: [32m'XX000'[39m,
+  detail: [90mundefined[39m,
+  hint: [90mundefined[39m,
+  position: [90mundefined[39m,
+  internalPosition: [90mundefined[39m,
+  internalQuery: [90mundefined[39m,
+  where: [90mundefined[39m,
+  schema: [90mundefined[39m,
+  table: [90mundefined[39m,
+  column: [90mundefined[39m,
+  dataType: [90mundefined[39m,
+  constraint: [90mundefined[39m,
+  file: [90mundefined[39m,
+  line: [90mundefined[39m,
+  routine: [90mundefined[39m
+}
+❌ Error in auto-cancel check: error: Your account or project has exceeded the compute time quota. Upgrade your plan to increase limits.
+    at [90mfile:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1345:74
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+    at async NeonPreparedQuery.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/neon-serverless/session.ts:102:18[90m)[39m
+    at async checkAndAutoCancelPendingBookings [90m(/home/runner/workspace/[39mserver/booking-scheduler.ts:21:26[90m)[39m
+    at async Timeout._onTimeout [90m(/home/runner/workspace/[39mserver/booking-scheduler.ts:243:23[90m)[39m {
+  length: [33m119[39m,
+  severity: [32m'ERROR'[39m,
+  code: [32m'XX000'[39m,
+  detail: [90mundefined[39m,
+  hint: [90mundefined[39m,
+  position: [90mundefined[39m,
+  internalPosition: [90mundefined[39m,
+  internalQuery: [90mundefined[39m,
+  where: [90mundefined[39m,
+  schema: [90mundefined[39m,
+  table: [90mundefined[39m,
+  column: [90mundefined[39m,
+  dataType: [90mundefined[39m,
+  constraint: [90mundefined[39m,
+  file: [90mundefined[39m,
+  line: [90mundefined[39m,
+  routine: [90mundefined[39m
+}
+❌ Error in 30-min reminder check: error: Your account or project has exceeded the compute time quota. Upgrade your plan to increase limits.
+    at [90mfile:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1345:74
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+    at async NeonPreparedQuery.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/neon-serverless/session.ts:102:18[90m)[39m
+    at async checkAndSend30MinReminders [90m(/home/runner/workspace/[39mserver/booking-scheduler.ts:65:22[90m)[39m
+    at async Timeout._onTimeout [90m(/home/runner/workspace/[39mserver/booking-scheduler.ts:249:22[90m)[39m {
+  length: [33m119[39m,
+  severity: [32m'ERROR'[39m,
+  code: [32m'XX000'[39m,
+  detail: [90mundefined[39m,
+  hint: [90mundefined[39m,
+  position: [90mundefined[39m,
+  internalPosition: [90mundefined[39m,
+  internalQuery: [90mundefined[39m,
+  where: [90mundefined[39m,
+  schema: [90mundefined[39m,
+  table: [90mundefined[39m,
+  column: [90mundefined[39m,
+  dataType: [90mundefined[39m,
+  constraint: [90mundefined[39m,
+  file: [90mundefined[39m,
+  line: [90mundefined[39m,
+  routine: [90mundefined[39m
+}
+❌ Error in auto-cancel check: error: Your account or project has exceeded the compute time quota. Upgrade your plan to increase limits.
+    at [90mfile:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1345:74
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+    at async NeonPreparedQuery.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/neon-serverless/session.ts:102:18[90m)[39m
+    at async checkAndAutoCancelPendingBookings [90m(/home/runner/workspace/[39mserver/booking-scheduler.ts:21:26[90m)[39m
+    at async Timeout._onTimeout [90m(/home/runner/workspace/[39mserver/booking-scheduler.ts:243:23[90m)[39m {
+  length: [33m119[39m,
+  severity: [32m'ERROR'[39m,
+  code: [32m'XX000'[39m,
+  detail: [90mundefined[39m,
+  hint: [90mundefined[39m,
+  position: [90mundefined[39m,
+  internalPosition: [90mundefined[39m,
+  internalQuery: [90mundefined[39m,
+  where: [90mundefined[39m,
+  schema: [90mundefined[39m,
+  table: [90mundefined[39m,
+  column: [90mundefined[39m,
+  dataType: [90mundefined[39m,
+  constraint: [90mundefined[39m,
+  file: [90mundefined[39m,
+  line: [90mundefined[39m,
+  routine: [90mundefined[39m
+}
+❌ Error in auto-cancel check: error: Your account or project has exceeded the compute time quota. Upgrade your plan to increase limits.
+    at [90mfile:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1345:74
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+    at async NeonPreparedQuery.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/neon-serverless/session.ts:102:18[90m)[39m
+    at async checkAndAutoCancelPendingBookings [90m(/home/runner/workspace/[39mserver/booking-scheduler.ts:21:26[90m)[39m
+    at async Timeout._onTimeout [90m(/home/runner/workspace/[39mserver/booking-scheduler.ts:243:23[90m)[39m {
+  length: [33m119[39m,
+  severity: [32m'ERROR'[39m,
+  code: [32m'XX000'[39m,
+  detail: [90mundefined[39m,
+  hint: [90mundefined[39m,
+  position: [90mundefined[39m,
+  internalPosition: [90mundefined[39m,
+  internalQuery: [90mundefined[39m,
+  where: [90mundefined[39m,
+  schema: [90mundefined[39m,
+  table: [90mundefined[39m,
+  column: [90mundefined[39m,
+  dataType: [90mundefined[39m,
+  constraint: [90mundefined[39m,
+  file: [90mundefined[39m,
+  line: [90mundefined[39m,
+  routine: [90mundefined[39m
+}
+❌ Error in auto-cancel check: error: Your account or project has exceeded the compute time quota. Upgrade your plan to increase limits.
+    at [90mfile:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1345:74
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+    at async NeonPreparedQuery.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/neon-serverless/session.ts:102:18[90m)[39m
+    at async checkAndAutoCancelPendingBookings [90m(/home/runner/workspace/[39mserver/booking-scheduler.ts:21:26[90m)[39m
+    at async Timeout._onTimeout [90m(/home/runner/workspace/[39mserver/booking-scheduler.ts:243:23[90m)[39m {
+  length: [33m119[39m,
+  severity: [32m'ERROR'[39m,
+  code: [32m'XX000'[39m,
+  detail: [90mundefined[39m,
+  hint: [90mundefined[39m,
+  position: [90mundefined[39m,
+  internalPosition: [90mundefined[39m,
+  internalQuery: [90mundefined[39m,
+  where: [90mundefined[39m,
+  schema: [90mundefined[39m,
+  table: [90mundefined[39m,
+  column: [90mundefined[39m,
+  dataType: [90mundefined[39m,
+  constraint: [90mundefined[39m,
+  file: [90mundefined[39m,
+  line: [90mundefined[39m,
+  routine: [90mundefined[39m
+}
+❌ Error in auto-cancel check: error: Your account or project has exceeded the compute time quota. Upgrade your plan to increase limits.
+    at [90mfile:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1345:74
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+    at async NeonPreparedQuery.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/neon-serverless/session.ts:102:18[90m)[39m
+    at async checkAndAutoCancelPendingBookings [90m(/home/runner/workspace/[39mserver/booking-scheduler.ts:21:26[90m)[39m
+    at async Timeout._onTimeout [90m(/home/runner/workspace/[39mserver/booking-scheduler.ts:243:23[90m)[39m {
+  length: [33m119[39m,
+  severity: [32m'ERROR'[39m,
+  code: [32m'XX000'[39m,
+  detail: [90mundefined[39m,
+  hint: [90mundefined[39m,
+  position: [90mundefined[39m,
+  internalPosition: [90mundefined[39m,
+  internalQuery: [90mundefined[39m,
+  where: [90mundefined[39m,
+  schema: [90mundefined[39m,
+  table: [90mundefined[39m,
+  column: [90mundefined[39m,
+  dataType: [90mundefined[39m,
+  constraint: [90mundefined[39m,
+  file: [90mundefined[39m,
+  line: [90mundefined[39m,
+  routine: [90mundefined[39m
+}
+❌ Error in auto-cancel check: error: Your account or project has exceeded the compute time quota. Upgrade your plan to increase limits.
+    at [90mfile:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1345:74
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+    at async NeonPreparedQuery.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/neon-serverless/session.ts:102:18[90m)[39m
+    at async checkAndAutoCancelPendingBookings [90m(/home/runner/workspace/[39mserver/booking-scheduler.ts:21:26[90m)[39m
+    at async Timeout._onTimeout [90m(/home/runner/workspace/[39mserver/booking-scheduler.ts:243:23[90m)[39m {
+  length: [33m119[39m,
+  severity: [32m'ERROR'[39m,
+  code: [32m'XX000'[39m,
+  detail: [90mundefined[39m,
+  hint: [90mundefined[39m,
+  position: [90mundefined[39m,
+  internalPosition: [90mundefined[39m,
+  internalQuery: [90mundefined[39m,
+  where: [90mundefined[39m,
+  schema: [90mundefined[39m,
+  table: [90mundefined[39m,
+  column: [90mundefined[39m,
+  dataType: [90mundefined[39m,
+  constraint: [90mundefined[39m,
+  file: [90mundefined[39m,
+  line: [90mundefined[39m,
+  routine: [90mundefined[39m
+}
+❌ Error in 30-min reminder check: error: Your account or project has exceeded the compute time quota. Upgrade your plan to increase limits.
+    at [90mfile:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1345:74
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+    at async NeonPreparedQuery.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/neon-serverless/session.ts:102:18[90m)[39m
+    at async checkAndSend30MinReminders [90m(/home/runner/workspace/[39mserver/booking-scheduler.ts:65:22[90m)[39m
+    at async Timeout._onTimeout [90m(/home/runner/workspace/[39mserver/booking-scheduler.ts:249:22[90m)[39m {
+  length: [33m119[39m,
+  severity: [32m'ERROR'[39m,
+  code: [32m'XX000'[39m,
+  detail: [90mundefined[39m,
+  hint: [90mundefined[39m,
+  position: [90mundefined[39m,
+  internalPosition: [90mundefined[39m,
+  internalQuery: [90mundefined[39m,
+  where: [90mundefined[39m,
+  schema: [90mundefined[39m,
+  table: [90mundefined[39m,
+  column: [90mundefined[39m,
+  dataType: [90mundefined[39m,
+  constraint: [90mundefined[39m,
+  file: [90mundefined[39m,
+  line: [90mundefined[39m,
+  routine: [90mundefined[39m
+}
+❌ Error in auto-cancel check: error: Your account or project has exceeded the compute time quota. Upgrade your plan to increase limits.
+    at [90mfile:///home/runner/workspace/[39mnode_modules/[4m@neondatabase/serverless[24m/index.mjs:1345:74
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+    at async NeonPreparedQuery.execute [90m(/home/runner/workspace/[39mnode_modules/[4msrc[24m/neon-serverless/session.ts:102:18[90m)[39m
+    at async checkAndAutoCancelPendingBookings [90m(/home/runner/workspace/[39mserver/booking-scheduler.ts:21:26[90m)[39m
+    at async Timeout._onTimeout [90m(/home/runner/workspace/[39mserver/booking-scheduler.ts:243:23[90m)[39m {
+  length: [33m119[39m,
+  severity: [32m'ERROR'[39m,
+  code: [32m'XX000'[39m,
+  detail: [90mundefined[39m,
+  hint: [90mundefined[39m,
+  position: [90mundefined[39m,
+  internalPosition: [90mundefined[39m,
+  internalQuery: [90mundefined[39m,
+  where: [90mundefined[39m,
+  schema: [90mundefined[39m,
+  table: [90mundefined[39m,
+  column: [90mundefined[39m,
+  dataType: [90mundefined[39m,
+  constraint: [90mundefined[39m,
+  file: [90mundefined[39m,
+  line: [90mundefined[39m,
+  routine: [90mundefined[39m
+}

@@ -117,10 +117,38 @@ export const salons = pgTable("salons", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
+// Predefined service categories (global templates)
+export const predefinedServiceCategories = pgTable("predefined_service_categories", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: varchar("name", { length: 100 }).notNull().unique(),
+  description: text("description"),
+  icon: varchar("icon", { length: 50 }), // Icon name for UI display
+  color: varchar("color", { length: 7 }).default("#3B82F6"), // Hex color code for category styling
+  order: integer("order").default(0), // For custom ordering
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Predefined basic services table
+export const predefinedServices = pgTable("predefined_services", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  categoryId: varchar("category_id").references(() => predefinedServiceCategories.id, { onDelete: "cascade" }).notNull(),
+  name: varchar("name", { length: 150 }).notNull(),
+  description: text("description"),
+  basePrice: decimal("base_price", { precision: 10, scale: 2 }).default("0"),
+  estimatedDuration: integer("estimated_duration"), // in minutes
+  isActive: boolean("is_active").default(true),
+  order: integer("order").default(0), // For ordering within category
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
 // Service categories table
 export const serviceCategories = pgTable("service_categories", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   salonId: varchar("salon_id").references(() => salons.id, { onDelete: "cascade" }).notNull(),
+  predefinedCategoryId: varchar("predefined_category_id").references(() => predefinedServiceCategories.id, { onDelete: "set null" }),
   name: varchar("name", { length: 100 }).notNull(),
   description: text("description"),
   icon: varchar("icon", { length: 50 }), // Icon name for UI display
@@ -136,6 +164,7 @@ export const services = pgTable("services", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   salonId: varchar("salon_id").references(() => salons.id, { onDelete: "cascade" }).notNull(),
   categoryId: varchar("category_id").references(() => serviceCategories.id, { onDelete: "set null" }),
+  predefinedServiceId: varchar("predefined_service_id").references(() => predefinedServices.id, { onDelete: "set null" }),
   name: varchar("name", { length: 255 }).notNull(),
   description: text("description"),
   price: decimal("price", { precision: 10, scale: 2 }).notNull(),
@@ -431,7 +460,7 @@ export const salonOffers = pgTable("salon_offers", {
   maxDiscountAmount: decimal("max_discount_amount", { precision: 10, scale: 2 }),
   // Validity period
   validFrom: timestamp("valid_from").notNull(),
-  validUntil: timestamp("valid_until").notNull(),
+  validUntil: timestamp("valid_till").notNull(),
   // Usage limits
   maxUsagePerCustomer: integer("max_usage_per_customer").default(1),
   maxTotalUsage: integer("max_total_usage"),
@@ -1209,6 +1238,25 @@ export const insertServiceCategorySchema = createInsertSchema(serviceCategories)
 
 export type ServiceCategory = typeof serviceCategories.$inferSelect;
 export type InsertServiceCategory = z.infer<typeof insertServiceCategorySchema>;
+
+// Predefined service categories schema and types
+export const insertPredefinedServiceCategorySchema = createInsertSchema(predefinedServiceCategories).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type PredefinedServiceCategory = typeof predefinedServiceCategories.$inferSelect;
+export type InsertPredefinedServiceCategory = z.infer<typeof insertPredefinedServiceCategorySchema>;
+
+export const insertPredefinedServiceSchema = createInsertSchema(predefinedServices).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type PredefinedService = typeof predefinedServices.$inferSelect;
+export type InsertPredefinedService = z.infer<typeof insertPredefinedServiceSchema>;
 
 export const insertServiceSchema = createInsertSchema(services).omit({
   id: true,

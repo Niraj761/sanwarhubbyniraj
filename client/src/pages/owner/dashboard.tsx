@@ -10,6 +10,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
 import { toast } from "@/hooks/use-toast";
 import { 
   Store, Users, Calendar, IndianRupee, Clock, Star, Plus, 
@@ -27,6 +29,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import type { Salon, Service, Staff, BookingWithDetails, Review, ReviewWithReplies, SalonGallery, ServiceCategory, InsertServiceCategory } from "@shared/schema";
+import { SalonSetupWizard } from "@/components/SalonSetupWizard";
 
 // Extended type for grouped bookings
 interface GroupedBooking extends BookingWithDetails {
@@ -376,6 +379,12 @@ export default function OwnerDashboard() {
   const [exitingImpersonation, setExitingImpersonation] = useState(false);
   const [promoVideoDialogOpen, setPromoVideoDialogOpen] = useState(false);
 
+  // Import Dialog states
+  const [importCategoriesDialogOpen, setImportCategoriesDialogOpen] = useState(false);
+  const [importServicesDialogOpen, setImportServicesDialogOpen] = useState(false);
+  const [selectedImportCategories, setSelectedImportCategories] = useState<string[]>([]);
+  const [selectedImportServices, setSelectedImportServices] = useState<string[]>([]);
+
   // Check if we're in impersonation mode
   useEffect(() => {
     const checkImpersonationStatus = async () => {
@@ -480,6 +489,14 @@ export default function OwnerDashboard() {
   });
 
   // Fetch service categories for the salon - parallel loading with caching
+  const { data: predefinedCategories = [] } = useQuery<any[]>({
+    queryKey: ["/api/predefined-categories"],
+  });
+
+  const { data: predefinedServices = [] } = useQuery<any[]>({
+    queryKey: ["/api/predefined-services"],
+  });
+
   const { data: serviceCategories = [], isLoading: categoriesLoading } = useQuery<any[]>({
     queryKey: [`/api/salons/${salon?.id}/categories`],
     enabled: !!salon?.id,
@@ -931,6 +948,27 @@ export default function OwnerDashboard() {
   });
 
   // Category mutation
+  const addPredefinedCategoriesMutation = useMutation({
+    mutationFn: async (categoryIds: string[]) => {
+      return apiRequest("POST", `/api/salons/${salon?.id}/add-predefined-categories`, { categoryIds });
+    },
+    onSuccess: () => {
+      toast({ title: "Categories Added!", description: "Pre-made categories were added successfully." });
+      queryClient.invalidateQueries({ queryKey: [`/api/salons/${salon?.id}/categories`] });
+    }
+  });
+
+  const addPredefinedServicesMutation = useMutation({
+    mutationFn: async (services: any[]) => {
+      return apiRequest("POST", `/api/salons/${salon?.id}/add-predefined-services`, { services });
+    },
+    onSuccess: () => {
+      toast({ title: "Services Added!", description: "Pre-made services were added successfully." });
+      queryClient.invalidateQueries({ queryKey: [`/api/salons/${salon?.id}/services`] });
+      queryClient.invalidateQueries({ queryKey: [`/api/salons/${salon?.id}/categories`] });
+    }
+  });
+
   const categoryMutation = useMutation({
     mutationFn: async (data: ServiceCategoryFormData) => {
       const endpoint = editingItem ? `/api/categories/${editingItem.id}` : `/api/salons/${salon?.id}/categories`;
@@ -1322,6 +1360,18 @@ export default function OwnerDashboard() {
             </div>
           </div>
         </div>
+      </div>
+    );
+  }
+
+  // Show setup wizard if owner does not have a salon setup yet
+  if (!salon && !isImpersonating) {
+    return (
+      <div className="min-h-screen bg-gray-50">
+        <SalonSetupWizard onComplete={() => {
+          queryClient.invalidateQueries({ queryKey: ['/api/owner/salon'] });
+          window.location.reload();
+        }} />
       </div>
     );
   }
@@ -2129,14 +2179,35 @@ export default function OwnerDashboard() {
                     <div className="text-center py-8">
                       <Scissors className="h-12 w-12 text-gray-400 mx-auto mb-4" />
                       <p className="text-gray-600 mb-4">No services added yet. Add your first service to start accepting bookings.</p>
-                      <Button onClick={() => {
-                        setEditingItem(null);
-                        serviceForm.reset();
-                        setServiceDialogOpen(true);
-                      }}>
-                        <Plus className="h-4 w-4 mr-2" />
-                        Add Your First Service
-                      </Button>
+                      <div className="flex justify-center gap-3">
+                        <Button onClick={() => {
+                          setEditingItem(null);
+                          serviceForm.reset();
+                          setServiceDialogOpen(true);
+                        }}>
+                          <Plus className="h-4 w-4 mr-2" />
+                          Add Your First Service
+                        </Button>
+                        <Button 
+                          variant="outline"
+                          onClick={() => {
+                            if (predefinedServices.length > 0) {
+                              // By default, just import all predefined services to get them started
+                              // If they want subset, they can delete the ones they don't want later
+                              const servicesToAdd = predefinedServices.map(s => ({
+                                predefinedServiceId: s.id,
+                                price: s.basePrice,
+                                duration: s.estimatedDuration || 30
+                              }));
+                              addPredefinedServicesMutation.mutate(servicesToAdd);
+                            }
+                          }}
+                          disabled={predefinedServices.length === 0 || addPredefinedServicesMutation.isPending}
+                        >
+                          <Scissors className="h-4 w-4 mr-2" />
+                          Import Pre-made Services
+                        </Button>
+                      </div>
                     </div>
                   )}
                 </CardContent>
@@ -2295,10 +2366,25 @@ export default function OwnerDashboard() {
                       <p className="text-gray-600 mb-4">
                         Create categories to organize your services and make them easier for customers to find
                       </p>
-                      <Button onClick={() => setCategoryDialogOpen(true)}>
-                        <Plus className="h-4 w-4 mr-2" />
-                        Create First Category
-                      </Button>
+                      <div className="flex justify-center gap-3">
+                        <Button onClick={() => setCategoryDialogOpen(true)}>
+                          <Plus className="h-4 w-4 mr-2" />
+                          Create First Category
+                        </Button>
+                        <Button 
+                          variant="outline"
+                          onClick={() => {
+                            if (predefinedCategories.length > 0) {
+                              const promptIds = predefinedCategories.map(c => c.id);
+                              addPredefinedCategoriesMutation.mutate(promptIds);
+                            }
+                          }}
+                          disabled={predefinedCategories.length === 0 || addPredefinedCategoriesMutation.isPending}
+                        >
+                          <Tags className="h-4 w-4 mr-2" />
+                          Import Pre-made Categories
+                        </Button>
+                      </div>
                     </div>
                   ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

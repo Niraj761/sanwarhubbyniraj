@@ -121,10 +121,23 @@ async function hashPassword(password: string) {
 }
 
 async function comparePasswords(supplied: string, stored: string) {
+  if (!stored || !stored.includes(".")) {
+    console.error("Invalid stored password format:", { stored });
+    return false;
+  }
   const [hashed, salt] = stored.split(".");
-  const hashedBuf = Buffer.from(hashed, "hex");
-  const suppliedBuf = (await scryptAsync(supplied, salt, 64)) as Buffer;
-  return timingSafeEqual(hashedBuf, suppliedBuf);
+  if (!hashed || !salt) {
+    console.error("Password format error:", { hashed, salt });
+    return false;
+  }
+  try {
+    const hashedBuf = Buffer.from(hashed, "hex");
+    const suppliedBuf = (await scryptAsync(supplied, salt, 64)) as Buffer;
+    return timingSafeEqual(hashedBuf, suppliedBuf);
+  } catch (error) {
+    console.error("Password comparison error:", error);
+    return false;
+  }
 }
 
 export function setupAuth(app: Express) {
@@ -294,22 +307,25 @@ export function setupAuth(app: Express) {
         return next(err);
       }
       if (!user) {
-        return res.status(401).json({ error: info?.message || "Login failed" });
+        return res.status(401).json({ message: info.message });
       }
-      req.login(user, (err) => {
+      req.logIn(user, (err) => {
         if (err) {
           return next(err);
         }
-        res.json({
-          id: user.id,
-          email: user.email,
-          firstName: user.firstName,
-          lastName: user.lastName,
-          userType: user.userType,
-          profileImageUrl: user.profileImageUrl,
-        });
+        return res.json(user);
       });
     })(req, res, next);
+  });
+
+  app.post('/api/logout', (req, res, next) => {
+    req.logout(function(err) {
+      if (err) { return next(err); }
+      req.session.destroy(() => {
+        res.clearCookie('connect.sid');
+        res.status(200).json({ message: 'Logged out successfully' });
+      });
+    });
   });
 
   // Logout routes (support both GET and POST)
@@ -348,19 +364,8 @@ export function setupAuth(app: Express) {
   });
 
   // Get current user route
-  app.get("/api/auth/user", (req, res) => {
-    if (!req.isAuthenticated()) {
-      return res.sendStatus(401);
-    }
-    const user = req.user!;
-    res.json({
-      id: user.id,
-      email: user.email,
-      firstName: user.firstName,
-      lastName: user.lastName,
-      userType: user.userType,
-      profileImageUrl: user.profileImageUrl,
-    });
+  app.get("/api/auth/user", isAuthenticated, (req, res) => {
+    res.json(req.user);
   });
 }
 

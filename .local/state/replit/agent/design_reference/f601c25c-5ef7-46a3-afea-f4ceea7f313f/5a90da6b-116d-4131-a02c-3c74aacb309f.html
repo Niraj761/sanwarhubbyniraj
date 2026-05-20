@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanwar - Salon Management Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366F1',
+                        secondary: '#EC4899',
+                        accent: '#10B981',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Header Navigation -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <div class="text-2xl font-bold text-primary">
+                        <i class="fas fa-cut mr-2"></i>
+                        Sanwar
+                    </div>
+                </div>
+                
+                <!-- User Type Switcher -->
+                <div class="flex items-center space-x-4">
+                    <div class="bg-gray-100 p-1 rounded-lg flex">
+                        <button id="customerTab" class="px-4 py-2 rounded-md text-sm font-medium transition-all customer-active">
+                            <i class="fas fa-user mr-2"></i>Customer
+                        </button>
+                        <button id="ownerTab" class="px-4 py-2 rounded-md text-sm font-medium transition-all">
+                            <i class="fas fa-store mr-2"></i>Salon Owner
+                        </button>
+                    </div>
+                    
+                    <!-- Profile Menu -->
+                    <div class="relative">
+                        <button class="flex items-center space-x-2 text-gray-600 hover:text-gray-900">
+                            <!-- Profile image placeholder - not guaranteed to be square -->
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=32&h=32" 
+                                 alt="Profile" class="w-8 h-8 rounded-full object-cover">
+                            <span class="hidden sm:block" data-bind="user.name">John Doe</span>
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Customer Interface -->
+    <div id="customerInterface" class="interface-panel">
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-br from-primary to-secondary text-white py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                    Book Your Perfect Salon Experience
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 opacity-90">
+                    Discover top-rated salons near you and book appointments instantly
+                </p>
+                
+                <!-- Search Bar -->
+                <div class="max-w-2xl mx-auto bg-white rounded-lg p-2 flex flex-col sm:flex-row gap-2">
+                    <div class="flex-1 flex items-center px-4">
+                        <i class="fas fa-map-marker-alt text-gray-400 mr-3"></i>
+                        <input type="text" placeholder="Enter your location" 
+                               class="w-full text-gray-700 text-lg bg-transparent outline-none">
+                    </div>
+                    <button class="bg-primary text-white px-8 py-3 rounded-md font-semibold hover:bg-primary/90 transition-colors">
+                        <i class="fas fa-search mr-2"></i>Find Salons
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Salons -->
+        <section class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Featured Salons Near You</h2>
+                    <p class="text-xl text-gray-600">Discover the best salon services in your area</p>
+                </div>
+
+                <!-- Salon Grid -->
+                <!-- @MAP: salons.map(salon => ( -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8" data-mock="true">
+                    <!-- Salon Card 1 -->
+                    <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow overflow-hidden">
+                        <!-- Modern upscale salon interior with styling chairs -->
+                        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=240" 
+                             alt="Elegant salon interior" class="w-full h-48 object-cover">
+                        
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-semibold text-gray-900" data-bind="salon.name">Elegance Hair Studio</h3>
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star"></i>
+                                    <span class="ml-1 text-gray-600" data-bind="salon.rating">4.8</span>
+                                </div>
+                            </div>
+                            
+                            <p class="text-gray-600 mb-3" data-bind="salon.address">123 Fashion Street, Downtown</p>
+                            
+                            <div class="flex items-center mb-4">
+                                <i class="fas fa-clock text-gray-400 mr-2"></i>
+                                <span class="text-sm text-gray-600" data-bind="salon.hours">Open until 8:00 PM</span>
+                                <span class="ml-auto text-accent font-semibold">Available Now</span>
+                            </div>
+                            
+                            <!-- Services Preview -->
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm rounded-full" data-mock="true">Haircut</span>
+                                <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm rounded-full" data-mock="true">Styling</span>
+                                <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm rounded-full" data-mock="true">Color</span>
+                            </div>
+                            
+                            <button class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors">
+                                View Details & Book
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Salon Card 2 -->
+                    <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow overflow-hidden">
+                        <!-- Professional beauty salon with modern equipment -->
+                        <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=240" 
+                             alt="Modern beauty salon" class="w-full h-48 object-cover">
+                        
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-semibold text-gray-900" data-bind="salon.name">Beauty Paradise</h3>
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star"></i>
+                                    <span class="ml-1 text-gray-600" data-bind="salon.rating">4.9</span>
+                                </div>
+                            </div>
+                            
+                            <p class="text-gray-600 mb-3" data-bind="salon.address">456 Style Avenue, Central</p>
+                            
+                            <div class="flex items-center mb-4">
+                                <i class="fas fa-clock text-gray-400 mr-2"></i>
+                                <span class="text-sm text-gray-600" data-bind="salon.hours">Open until 9:00 PM</span>
+                                <span class="ml-auto text-orange-500 font-semibold">Busy</span>
+                            </div>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm rounded-full" data-mock="true">Facial</span>
+                                <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm rounded-full" data-mock="true">Manicure</span>
+                                <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm rounded-full" data-mock="true">Massage</span>
+                            </div>
+                            
+                            <button class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors">
+                                View Details & Book
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Salon Card 3 -->
+                    <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow overflow-hidden">
+                        <!-- Contemporary barber shop interior -->
+                        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=240" 
+                             alt="Modern barber shop" class="w-full h-48 object-cover">
+                        
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-semibold text-gray-900" data-bind="salon.name">Gentleman's Cut</h3>
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star"></i>
+                                    <span class="ml-1 text-gray-600" data-bind="salon.rating">4.7</span>
+                                </div>
+                            </div>
+                            
+                            <p class="text-gray-600 mb-3" data-bind="salon.address">789 Barber Lane, Uptown</p>
+                            
+                            <div class="flex items-center mb-4">
+                                <i class="fas fa-clock text-gray-400 mr-2"></i>
+                                <span class="text-sm text-gray-600" data-bind="salon.hours">Open until 7:00 PM</span>
+                                <span class="ml-auto text-accent font-semibold">Available Now</span>
+                            </div>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm rounded-full" data-mock="true">Beard Trim</span>
+                                <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm rounded-full" data-mock="true">Shave</span>
+                                <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm rounded-full" data-mock="true">Haircut</span>
+                            </div>
+                            
+                            <button class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors">
+                                View Details & Book
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_MAP -->
+
+                <!-- Load More Button -->
+                <div class="text-center">
+                    <button class="bg-white text-primary border-2 border-primary px-8 py-3 rounded-lg font-semibold hover:bg-primary hover:text-white transition-all">
+                        Load More Salons
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Salon Detail Modal (Hidden by default) -->
+        <div id="salonDetailModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+            <div class="flex items-center justify-center min-h-screen p-4">
+                <div class="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                    <!-- Modal Header -->
+                    <div class="flex items-center justify-between p-6 border-b">
+                        <div class="flex items-center space-x-4">
+                            <!-- Modern hair salon with professional styling stations -->
+                            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=80&h=80" 
+                                 alt="Salon logo" class="w-16 h-16 rounded-lg object-cover">
+                            <div>
+                                <h2 class="text-2xl font-bold text-gray-900" data-bind="salon.name">Elegance Hair Studio</h2>
+                                <div class="flex items-center text-yellow-500 mt-1">
+                                    <i class="fas fa-star"></i>
+                                    <span class="ml-1 text-gray-600" data-bind="salon.rating">4.8 (127 reviews)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="text-gray-400 hover:text-gray-600 text-2xl">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+
+                    <div class="p-6">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <!-- Salon Info -->
+                            <div>
+                                <div class="mb-6">
+                                    <h3 class="text-xl font-semibold mb-3">About</h3>
+                                    <p class="text-gray-600" data-bind="salon.description" data-mock="true">
+                                        Premium salon offering cutting-edge hair styling, coloring, and beauty treatments. 
+                                        Our experienced stylists are dedicated to helping you look and feel your best.
+                                    </p>
+                                </div>
+
+                                <div class="mb-6">
+                                    <h3 class="text-xl font-semibold mb-3">Services & Pricing</h3>
+                                    <div class="space-y-3">
+                                        <!-- @MAP: services.map(service => ( -->
+                                        <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg" data-mock="true">
+                                            <div>
+                                                <span class="font-medium" data-bind="service.name">Haircut & Style</span>
+                                                <span class="text-gray-500 text-sm block" data-bind="service.duration">45 min</span>
+                                            </div>
+                                            <span class="font-semibold text-primary" data-bind="service.price">₹800</span>
+                                        </div>
+                                        <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg" data-mock="true">
+                                            <div>
+                                                <span class="font-medium" data-bind="service.name">Hair Color</span>
+                                                <span class="text-gray-500 text-sm block" data-bind="service.duration">90 min</span>
+                                            </div>
+                                            <span class="font-semibold text-primary" data-bind="service.price">₹2500</span>
+                                        </div>
+                                        <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg" data-mock="true">
+                                            <div>
+                                                <span class="font-medium" data-bind="service.name">Hair Treatment</span>
+                                                <span class="text-gray-500 text-sm block" data-bind="service.duration">60 min</span>
+                                            </div>
+                                            <span class="font-semibold text-primary" data-bind="service.price">₹1200</span>
+                                        </div>
+                                        <!-- @END_MAP -->
+                                    </div>
+                                </div>
+
+                                <div class="mb-6">
+                                    <h3 class="text-xl font-semibold mb-3">Contact & Location</h3>
+                                    <div class="space-y-2 text-gray-600">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-map-marker-alt w-5 text-gray-400"></i>
+                                            <span data-bind="salon.address" data-mock="true">123 Fashion Street, Downtown, Mumbai - 400001</span>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <i class="fas fa-phone w-5 text-gray-400"></i>
+                                            <span data-bind="salon.phone" data-mock="true">+91 98765 43210</span>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <i class="fas fa-clock w-5 text-gray-400"></i>
+                                            <span data-bind="salon.hours" data-mock="true">Mon-Sun: 9:00 AM - 8:00 PM</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Booking Panel -->
+                            <div class="bg-gray-50 p-6 rounded-xl">
+                                <h3 class="text-xl font-semibold mb-4">Book Appointment</h3>
+                                
+                                <!-- Date Selection -->
+                                <div class="mb-4">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Select Date</label>
+                                    <input type="date" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary">
+                                </div>
+
+                                <!-- Time Slots -->
+                                <div class="mb-6">
+                                    <label class="block text-sm font-medium text-gray-700 mb-3">Available Time Slots</label>
+                                    <div class="grid grid-cols-3 gap-2">
+                                        <!-- @MAP: timeSlots.map(slot => ( -->
+                                        <button class="p-2 border border-gray-200 rounded-lg text-sm hover:border-primary hover:bg-primary hover:text-white transition-colors time-slot-available" data-mock="true">
+                                            9:00 AM
+                                        </button>
+                                        <button class="p-2 border border-gray-200 rounded-lg text-sm hover:border-primary hover:bg-primary hover:text-white transition-colors time-slot-available" data-mock="true">
+                                            10:00 AM
+                                        </button>
+                                        <button class="p-2 bg-gray-200 text-gray-400 rounded-lg text-sm cursor-not-allowed time-slot-booked" data-mock="true">
+                                            11:00 AM
+                                        </button>
+                                        <button class="p-2 border border-gray-200 rounded-lg text-sm hover:border-primary hover:bg-primary hover:text-white transition-colors time-slot-available" data-mock="true">
+                                            2:00 PM
+                                        </button>
+                                        <button class="p-2 border border-gray-200 rounded-lg text-sm hover:border-primary hover:bg-primary hover:text-white transition-colors time-slot-available" data-mock="true">
+                                            3:00 PM
+                                        </button>
+                                        <button class="p-2 border border-gray-200 rounded-lg text-sm hover:border-primary hover:bg-primary hover:text-white transition-colors time-slot-available" data-mock="true">
+                                            4:00 PM
+                                        </button>
+                                        <!-- @END_MAP -->
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-2">Gray slots are already booked</p>
+                                </div>
+
+                                <!-- Service Selection -->
+                                <div class="mb-6">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Select Service</label>
+                                    <select class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary">
+                                        <option>Choose a service...</option>
+                                        <option data-mock="true">Haircut & Style - ₹800</option>
+                                        <option data-mock="true">Hair Color - ₹2500</option>
+                                        <option data-mock="true">Hair Treatment - ₹1200</option>
+                                    </select>
+                                </div>
+
+                                <!-- Booking Summary -->
+                                <div class="bg-white p-4 rounded-lg mb-4">
+                                    <h4 class="font-medium mb-2">Booking Summary</h4>
+                                    <div class="text-sm text-gray-600 space-y-1">
+                                        <div class="flex justify-between">
+                                            <span>Date:</span>
+                                            <span data-bind="booking.date" data-mock="true">Dec 15, 2024</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span>Time:</span>
+                                            <span data-bind="booking.time" data-mock="true">10:00 AM</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span>Service:</span>
+                                            <span data-bind="booking.service" data-mock="true">Haircut & Style</span>
+                                        </div>
+                                        <div class="flex justify-between font-semibold text-gray-900 border-t pt-1 mt-2">
+                                            <span>Total:</span>
+                                            <span data-bind="booking.total" data-mock="true">₹800</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button class="w-full bg-accent text-white py-3 rounded-lg font-semibold hover:bg-accent/90 transition-colors" data-event="click:handleBooking">
+                                    <i class="fas fa-credit-card mr-2"></i>Book & Pay Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer Dashboard Section (Hidden by default) -->
+        <div id="customerDashboard" class="hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">My Bookings</h1>
+                    <p class="text-gray-600">Manage your salon appointments</p>
+                </div>
+
+                <!-- Booking Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <!-- Upcoming Booking -->
+                    <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-accent" data-mock="true">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900" data-bind="booking.salonName">Elegance Hair Studio</h3>
+                                <p class="text-gray-600" data-bind="booking.service">Haircut & Style</p>
+                            </div>
+                            <span class="px-3 py-1 bg-accent text-white text-sm rounded-full">Upcoming</span>
+                        </div>
+                        
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-calendar w-5 text-gray-400"></i>
+                                <span data-bind="booking.date" data-mock="true">December 15, 2024</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-clock w-5 text-gray-400"></i>
+                                <span data-bind="booking.time" data-mock="true">10:00 AM - 10:45 AM</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-map-marker-alt w-5 text-gray-400"></i>
+                                <span data-bind="booking.address" data-mock="true">123 Fashion Street</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <span class="font-semibold text-primary" data-bind="booking.amount">₹800</span>
+                            <div class="space-x-2">
+                                <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm hover:bg-gray-200 transition-colors">
+                                    Reschedule
+                                </button>
+                                <button class="px-4 py-2 bg-red-100 text-red-700 rounded-lg text-sm hover:bg-red-200 transition-colors">
+                                    Cancel
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Completed Booking -->
+                    <div class="bg-white rounded-xl shadow-md p-6" data-mock="true">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900" data-bind="booking.salonName">Beauty Paradise</h3>
+                                <p class="text-gray-600" data-bind="booking.service">Facial Treatment</p>
+                            </div>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm rounded-full">Completed</span>
+                        </div>
+                        
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-calendar w-5 text-gray-400"></i>
+                                <span data-bind="booking.date" data-mock="true">December 8, 2024</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-clock w-5 text-gray-400"></i>
+                                <span data-bind="booking.time" data-mock="true">2:00 PM - 3:00 PM</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <span class="font-semibold text-gray-600" data-bind="booking.amount">₹1500</span>
+                            <button class="px-4 py-2 bg-primary text-white rounded-lg text-sm hover:bg-primary/90 transition-colors">
+                                <i class="fas fa-star mr-1"></i>Rate & Review
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Salon Owner Interface -->
+    <div id="ownerInterface" class="interface-panel hidden">
+        <!-- Owner Dashboard -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Dashboard Header -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Salon Dashboard</h1>
+                <p class="text-gray-600">Manage your salon operations</p>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm">Today's Bookings</p>
+                            <p class="text-3xl font-bold text-gray-900" data-bind="stats.todayBookings" data-mock="true">12</p>
+                        </div>
+                        <div class="p-3 bg-primary/10 rounded-lg">
+                            <i class="fas fa-calendar-check text-primary text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm">Today's Revenue</p>
+                            <p class="text-3xl font-bold text-gray-900" data-bind="stats.todayRevenue" data-mock="true">₹8,400</p>
+                        </div>
+                        <div class="p-3 bg-accent/10 rounded-lg">
+                            <i class="fas fa-rupee-sign text-accent text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm">Average Rating</p>
+                            <p class="text-3xl font-bold text-gray-900" data-bind="stats.rating" data-mock="true">4.8</p>
+                        </div>
+                        <div class="p-3 bg-yellow-100 rounded-lg">
+                            <i class="fas fa-star text-yellow-500 text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm">Total Customers</p>
+                            <p class="text-3xl font-bold text-gray-900" data-bind="stats.totalCustomers" data-mock="true">247</p>
+                        </div>
+                        <div class="p-3 bg-secondary/10 rounded-lg">
+                            <i class="fas fa-users text-secondary text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Dashboard Content -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Left Column: Bookings & Schedule -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Today's Schedule -->
+                    <div class="bg-white rounded-xl shadow-md">
+                        <div class="p-6 border-b border-gray-200">
+                            <div class="flex items-center justify-between">
+                                <h2 class="text-xl font-semibold">Today's Schedule</h2>
+                                <button class="px-4 py-2 bg-primary text-white rounded-lg text-sm hover:bg-primary/90 transition-colors">
+                                    <i class="fas fa-plus mr-2"></i>Add Slot
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6">
+                            <div class="space-y-4">
+                                <!-- @MAP: todayBookings.map(booking => ( -->
+                                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg" data-mock="true">
+                                    <div class="flex items-center space-x-4">
+                                        <!-- Customer profile image -->
+                                        <img src="https://pixabay.com/get/gd593e60c31b25cc28f23b26242565e3366bb9c1a98e008c0f5293c9ee1a0911ab684383ad1a594b996d48cf202e1184a012f5587681923abec4f0e29d05632cc_1280.jpg" 
+                                             alt="Customer" class="w-10 h-10 rounded-full object-cover">
+                                        <div>
+                                            <p class="font-medium text-gray-900" data-bind="booking.customerName">Sarah Johnson</p>
+                                            <p class="text-sm text-gray-600" data-bind="booking.service">Haircut & Style</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="text-right">
+                                        <p class="font-medium text-gray-900" data-bind="booking.time">10:00 AM</p>
+                                        <p class="text-sm text-gray-600" data-bind="booking.duration">45 min</p>
+                                    </div>
+                                    
+                                    <div class="flex items-center space-x-2">
+                                        <span class="px-3 py-1 bg-accent text-white text-xs rounded-full">Confirmed</span>
+                                        <button class="text-gray-400 hover:text-gray-600">
+                                            <i class="fas fa-ellipsis-v"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg" data-mock="true">
+                                    <div class="flex items-center space-x-4">
+                                        <!-- Customer profile image -->
+                                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=40&h=40" 
+                                             alt="Customer" class="w-10 h-10 rounded-full object-cover">
+                                        <div>
+                                            <p class="font-medium text-gray-900" data-bind="booking.customerName">Michael Chen</p>
+                                            <p class="text-sm text-gray-600" data-bind="booking.service">Beard Trim</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="text-right">
+                                        <p class="font-medium text-gray-900" data-bind="booking.time">11:30 AM</p>
+                                        <p class="text-sm text-gray-600" data-bind="booking.duration">30 min</p>
+                                    </div>
+                                    
+                                    <div class="flex items-center space-x-2">
+                                        <span class="px-3 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full">Pending</span>
+                                        <button class="text-gray-400 hover:text-gray-600">
+                                            <i class="fas fa-ellipsis-v"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg" data-mock="true">
+                                    <div class="flex items-center space-x-4">
+                                        <!-- Customer profile image -->
+                                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=40&h=40" 
+                                             alt="Customer" class="w-10 h-10 rounded-full object-cover">
+                                        <div>
+                                            <p class="font-medium text-gray-900" data-bind="booking.customerName">Emma Davis</p>
+                                            <p class="text-sm text-gray-600" data-bind="booking.service">Hair Color</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="text-right">
+                                        <p class="font-medium text-gray-900" data-bind="booking.time">2:00 PM</p>
+                                        <p class="text-sm text-gray-600" data-bind="booking.duration">90 min</p>
+                                    </div>
+                                    
+                                    <div class="flex items-center space-x-2">
+                                        <span class="px-3 py-1 bg-accent text-white text-xs rounded-full">Confirmed</span>
+                                        <button class="text-gray-400 hover:text-gray-600">
+                                            <i class="fas fa-ellipsis-v"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <!-- @END_MAP -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Services Management -->
+                    <div class="bg-white rounded-xl shadow-md">
+                        <div class="p-6 border-b border-gray-200">
+                            <div class="flex items-center justify-between">
+                                <h2 class="text-xl font-semibold">Services & Pricing</h2>
+                                <button class="px-4 py-2 bg-primary text-white rounded-lg text-sm hover:bg-primary/90 transition-colors">
+                                    <i class="fas fa-plus mr-2"></i>Add Service
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6">
+                            <div class="space-y-4">
+                                <!-- @MAP: services.map(service => ( -->
+                                <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg" data-mock="true">
+                                    <div>
+                                        <h3 class="font-medium text-gray-900" data-bind="service.name">Haircut & Style</h3>
+                                        <p class="text-sm text-gray-600" data-bind="service.description">Professional haircut with styling</p>
+                                        <p class="text-xs text-gray-500" data-bind="service.duration">Duration: 45 minutes</p>
+                                    </div>
+                                    
+                                    <div class="text-right">
+                                        <p class="text-lg font-semibold text-primary" data-bind="service.price">₹800</p>
+                                        <div class="flex items-center space-x-2 mt-2">
+                                            <button class="p-1 text-gray-400 hover:text-primary">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="p-1 text-gray-400 hover:text-red-500">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg" data-mock="true">
+                                    <div>
+                                        <h3 class="font-medium text-gray-900" data-bind="service.name">Hair Color</h3>
+                                        <p class="text-sm text-gray-600" data-bind="service.description">Premium hair coloring service</p>
+                                        <p class="text-xs text-gray-500" data-bind="service.duration">Duration: 90 minutes</p>
+                                    </div>
+                                    
+                                    <div class="text-right">
+                                        <p class="text-lg font-semibold text-primary" data-bind="service.price">₹2500</p>
+                                        <div class="flex items-center space-x-2 mt-2">
+                                            <button class="p-1 text-gray-400 hover:text-primary">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="p-1 text-gray-400 hover:text-red-500">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg" data-mock="true">
+                                    <div>
+                                        <h3 class="font-medium text-gray-900" data-bind="service.name">Hair Treatment</h3>
+                                        <p class="text-sm text-gray-600" data-bind="service.description">Nourishing hair treatment</p>
+                                        <p class="text-xs text-gray-500" data-bind="service.duration">Duration: 60 minutes</p>
+                                    </div>
+                                    
+                                    <div class="text-right">
+                                        <p class="text-lg font-semibold text-primary" data-bind="service.price">₹1200</p>
+                                        <div class="flex items-center space-x-2 mt-2">
+                                            <button class="p-1 text-gray-400 hover:text-primary">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="p-1 text-gray-400 hover:text-red-500">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- @END_MAP -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Salon Profile & Settings -->
+                <div class="space-y-6">
+                    <!-- Salon Profile -->
+                    <div class="bg-white rounded-xl shadow-md">
+                        <div class="p-6 border-b border-gray-200">
+                            <h2 class="text-xl font-semibold">Salon Profile</h2>
+                        </div>
+                        
+                        <div class="p-6">
+                            <div class="text-center mb-6">
+                                <!-- Salon storefront exterior -->
+                                <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=120&h=120" 
+                                     alt="Salon image" class="w-24 h-24 rounded-lg object-cover mx-auto mb-3">
+                                
+                                <button class="text-sm text-primary hover:text-primary/80" data-implementation="Use ObjectUploader component here">
+                                    <i class="fas fa-camera mr-1"></i>Change Photo
+                                </button>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Salon Name</label>
+                                    <input type="text" value="Elegance Hair Studio" 
+                                           class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary" data-bind="salon.name">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                                    <textarea rows="3" 
+                                              class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary" 
+                                              data-bind="salon.description" data-mock="true">Premium salon offering cutting-edge hair styling and beauty treatments.</textarea>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                                    <input type="tel" value="+91 98765 43210" 
+                                           class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary" data-bind="salon.phone">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Address</label>
+                                    <textarea rows="2" 
+                                              class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary" 
+                                              data-bind="salon.address" data-mock="true">123 Fashion Street, Downtown, Mumbai - 400001</textarea>
+                                </div>
+                                
+                                <button class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors">
+                                    Update Profile
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Working Hours -->
+                    <div class="bg-white rounded-xl shadow-md">
+                        <div class="p-6 border-b border-gray-200">
+                            <h2 class="text-xl font-semibold">Working Hours & Availability</h2>
+                        </div>
+                        
+                        <div class="p-6">
+                            <div class="space-y-4">
+                                <!-- @MAP: weekdays.map(day => ( -->
+                                <div class="flex items-center justify-between" data-mock="true">
+                                    <span class="font-medium text-gray-700">Monday</span>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="time" value="09:00" class="text-sm border border-gray-300 rounded px-2 py-1">
+                                        <span class="text-gray-500">to</span>
+                                        <input type="time" value="20:00" class="text-sm border border-gray-300 rounded px-2 py-1">
+                                        <label class="flex items-center">
+                                            <input type="checkbox" checked class="mr-2">
+                                            <span class="text-sm text-gray-600">Open</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between" data-mock="true">
+                                    <span class="font-medium text-gray-700">Tuesday</span>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="time" value="09:00" class="text-sm border border-gray-300 rounded px-2 py-1">
+                                        <span class="text-gray-500">to</span>
+                                        <input type="time" value="20:00" class="text-sm border border-gray-300 rounded px-2 py-1">
+                                        <label class="flex items-center">
+                                            <input type="checkbox" checked class="mr-2">
+                                            <span class="text-sm text-gray-600">Open</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between" data-mock="true">
+                                    <span class="font-medium text-gray-700">Sunday</span>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="time" value="10:00" class="text-sm border border-gray-300 rounded px-2 py-1">
+                                        <span class="text-gray-500">to</span>
+                                        <input type="time" value="18:00" class="text-sm border border-gray-300 rounded px-2 py-1">
+                                        <label class="flex items-center">
+                                            <input type="checkbox" checked class="mr-2">
+                                            <span class="text-sm text-gray-600">Open</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <!-- @END_MAP -->
+                            </div>
+                            
+                            <div class="mt-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Break Time (Optional)</label>
+                                <div class="flex items-center space-x-2">
+                                    <input type="time" value="13:00" class="text-sm border border-gray-300 rounded px-2 py-1">
+                                    <span class="text-gray-500">to</span>
+                                    <input type="time" value="14:00" class="text-sm border border-gray-300 rounded px-2 py-1">
+                                </div>
+                            </div>
+                            
+                            <button class="w-full mt-6 bg-primary text-white py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors">
+                                Update Hours
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Recent Reviews -->
+                    <div class="bg-white rounded-xl shadow-md">
+                        <div class="p-6 border-b border-gray-200">
+                            <h2 class="text-xl font-semibold">Recent Reviews</h2>
+                        </div>
+                        
+                        <div class="p-6">
+                            <div class="space-y-4">
+                                <!-- @MAP: reviews.map(review => ( -->
+                                <div class="border-b border-gray-100 pb-4 last:border-b-0" data-mock="true">
+                                    <div class="flex items-start space-x-3">
+                                        <!-- Reviewer profile image -->
+                                        <img src="https://pixabay.com/get/g89a2a5ba5d2c84164703ac7356f4185622068f13056df6eab0d0a9bde9d3cd1a3ba58fa99de9955addd021086acda9f3836cee77acb44062a509b806cf46695d_1280.jpg" 
+                                             alt="Reviewer" class="w-8 h-8 rounded-full object-cover">
+                                        <div class="flex-1">
+                                            <div class="flex items-center justify-between mb-2">
+                                                <span class="font-medium text-gray-900" data-bind="review.customerName">Sarah Johnson</span>
+                                                <div class="flex text-yellow-400">
+                                                    <i class="fas fa-star text-xs"></i>
+                                                    <i class="fas fa-star text-xs"></i>
+                                                    <i class="fas fa-star text-xs"></i>
+                                                    <i class="fas fa-star text-xs"></i>
+                                                    <i class="fas fa-star text-xs"></i>
+                                                </div>
+                                            </div>
+                                            <p class="text-sm text-gray-600" data-bind="review.comment" data-mock="true">
+                                                Amazing service! The haircut was exactly what I wanted.
+                                            </p>
+                                            <p class="text-xs text-gray-400 mt-1" data-bind="review.date" data-mock="true">2 days ago</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="border-b border-gray-100 pb-4 last:border-b-0" data-mock="true">
+                                    <div class="flex items-start space-x-3">
+                                        <!-- Reviewer profile image -->
+                                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=32&h=32" 
+                                             alt="Reviewer" class="w-8 h-8 rounded-full object-cover">
+                                        <div class="flex-1">
+                                            <div class="flex items-center justify-between mb-2">
+                                                <span class="font-medium text-gray-900" data-bind="review.customerName">Michael Chen</span>
+                                                <div class="flex text-yellow-400">
+                                                    <i class="fas fa-star text-xs"></i>
+                                                    <i class="fas fa-star text-xs"></i>
+                                                    <i class="fas fa-star text-xs"></i>
+                                                    <i class="fas fa-star text-xs"></i>
+                                                    <i class="far fa-star text-xs"></i>
+                                                </div>
+                                            </div>
+                                            <p class="text-sm text-gray-600" data-bind="review.comment" data-mock="true">
+                                                Great beard trim and excellent service. Will come back!
+                                            </p>
+                                            <p class="text-xs text-gray-400 mt-1" data-bind="review.date" data-mock="true">5 days ago</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- @END_MAP -->
+                            </div>
+                            
+                            <button class="w-full mt-4 text-primary text-sm hover:text-primary/80">
+                                View All Reviews
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-bold mb-4">
+                        <i class="fas fa-cut mr-2"></i>
+                        Sanwar
+                    </div>
+                    <p class="text-gray-300">
+                        Connecting customers with the best salon services in their area.
+                    </p>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">For Customers</h3>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:text-white">Find Salons</a></li>
+                        <li><a href="#" class="hover:text-white">Book Appointment</a></li>
+                        <li><a href="#" class="hover:text-white">My Bookings</a></li>
+                        <li><a href="#" class="hover:text-white">Help & Support</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">For Salon Owners</h3>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:text-white">List Your Salon</a></li>
+                        <li><a href="#" class="hover:text-white">Manage Bookings</a></li>
+                        <li><a href="#" class="hover:text-white">Business Dashboard</a></li>
+                        <li><a href="#" class="hover:text-white">Partner Support</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">Contact</h3>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><i class="fas fa-envelope mr-2"></i>support@sanwar.com</li>
+                        <li><i class="fas fa-phone mr-2"></i>+91 98765 43210</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i>Mumbai, India</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Sanwar. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            // Interface switching functionality
+            const customerTab = document.getElementById('customerTab');
+            const ownerTab = document.getElementById('ownerTab');
+            const customerInterface = document.getElementById('customerInterface');
+            const ownerInterface = document.getElementById('ownerInterface');
+
+            function showCustomerInterface() {
+                customerInterface.classList.remove('hidden');
+                ownerInterface.classList.add('hidden');
+                customerTab.classList.add('customer-active');
+                ownerTab.classList.remove('owner-active');
+            }
+
+            function showOwnerInterface() {
+                ownerInterface.classList.remove('hidden');
+                customerInterface.classList.add('hidden');
+                ownerTab.classList.add('owner-active');
+                customerTab.classList.remove('customer-active');
+            }
+
+            customerTab.addEventListener('click', showCustomerInterface);
+            ownerTab.addEventListener('click', showOwnerInterface);
+
+            // Modal functionality
+            const salonCards = document.querySelectorAll('[data-mock="true"] button:contains("View Details & Book")');
+            const salonDetailModal = document.getElementById('salonDetailModal');
+            
+            // Time slot selection
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('time-slot-available')) {
+                    // Remove active class from all slots
+                    document.querySelectorAll('.time-slot-available').forEach(slot => {
+                        slot.classList.remove('bg-primary', 'text-white', 'border-primary');
+                    });
+                    
+                    // Add active class to clicked slot
+                    e.target.classList.add('bg-primary', 'text-white', 'border-primary');
+                    
+                    // TODO: Update booking summary with selected time
+                }
+            });
+
+            // CSS for active states
+            const style = document.createElement('style');
+            style.textContent = `
+                .customer-active {
+                    background-color: #6366F1;
+                    color: white;
+                }
+                .owner-active {
+                    background-color: #6366F1;
+                    color: white;
+                }
+                .interface-panel {
+                    min-height: calc(100vh - 64px);
+                }
+            `;
+            document.head.appendChild(style);
+
+            // TODO: Implement business logic for:
+            // - Real-time booking system
+            // - Payment integration with Razorpay
+            // - File upload for salon images
+            // - Authentication and user management
+            // - API calls for data persistence
+            // - Real-time availability updates
+            // - Notification system for bookings
+        })();
+    </script>
+</body>
+</html>
